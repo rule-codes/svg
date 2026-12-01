@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+# Triaged by AI-assisted bulk pass (2026-04-29).
+description: "A declarative, result-builder-based W3C SVG 2 document builder and renderer for Swift."
+topics:
+  - compositions
+  - svg
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
