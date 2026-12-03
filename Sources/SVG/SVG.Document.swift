@@ -1,5 +1,5 @@
 public import SVG_Rendering
-public import SVG_Standard
+public import W3C_SVG
 
 extension SVG_Rendering::SVG {
     /// A standalone SVG document: its outermost `svg` element declares the SVG namespace,
@@ -12,13 +12,13 @@ extension SVG_Rendering::SVG {
     /// ```
     public struct Document<Content: SVG_Rendering::SVG.View>: SVG_Rendering::SVG.View {
         /// The outermost `svg` element.
-        public let root: SVG_Standard::SVG_Standard.Document.SVG
+        public let root: W3C.SVG.`2`.Document.SVG
 
         let content: Content
 
         /// Creates a document whose outermost element is `root`, holding `content`.
         public init(
-            _ root: SVG_Standard::SVG_Standard.Document.SVG,
+            _ root: W3C.SVG.`2`.Document.SVG,
             @SVG_Rendering::SVG.Builder _ content: () -> Content = { SVG_Rendering::SVG.Empty() }
         ) {
             self.root = root

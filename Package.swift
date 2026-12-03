@@ -24,6 +24,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(
@@ -35,7 +36,8 @@ let package = Package(
         .target(
             name: "SVG",
             dependencies: [
-                .product(name: "SVG Rendering", package: "svg-render")
+                .product(name: "SVG Rendering", package: "svg-render"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
             ]
         ),
         .target(
