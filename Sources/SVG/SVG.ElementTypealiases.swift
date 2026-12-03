@@ -64,3 +64,65 @@ public typealias textPath = SVG_Standard::SVG_Standard.Text.TextPath
 public typealias style = SVG_Standard::SVG_Standard.Styling.Style
 
 public typealias script = SVG_Standard::SVG_Standard.Scripting.Script
+
+public typealias filter = SVG_Standard::SVG_Standard.Filters.Filter
+
+public typealias feBlend = SVG_Standard::SVG_Standard.Filters.Blend
+
+public typealias feColorMatrix = SVG_Standard::SVG_Standard.Filters.ColorMatrix
+
+public typealias feComponentTransfer = SVG_Standard::SVG_Standard.Filters.ComponentTransfer
+
+public typealias feFuncR = SVG_Standard::SVG_Standard.Filters.FuncR
+
+public typealias feFuncG = SVG_Standard::SVG_Standard.Filters.FuncG
+
+public typealias feFuncB = SVG_Standard::SVG_Standard.Filters.FuncB
+
+public typealias feFuncA = SVG_Standard::SVG_Standard.Filters.FuncA
+
+public typealias feComposite = SVG_Standard::SVG_Standard.Filters.Composite
+
+public typealias feConvolveMatrix = SVG_Standard::SVG_Standard.Filters.ConvolveMatrix
+
+public typealias feDiffuseLighting = SVG_Standard::SVG_Standard.Filters.DiffuseLighting
+
+public typealias feSpecularLighting = SVG_Standard::SVG_Standard.Filters.SpecularLighting
+
+public typealias feDistantLight = SVG_Standard::SVG_Standard.Filters.DistantLight
+
+public typealias fePointLight = SVG_Standard::SVG_Standard.Filters.PointLight
+
+public typealias feSpotLight = SVG_Standard::SVG_Standard.Filters.SpotLight
+
+public typealias feDisplacementMap = SVG_Standard::SVG_Standard.Filters.DisplacementMap
+
+public typealias feDropShadow = SVG_Standard::SVG_Standard.Filters.DropShadow
+
+public typealias feFlood = SVG_Standard::SVG_Standard.Filters.Flood
+
+public typealias feGaussianBlur = SVG_Standard::SVG_Standard.Filters.GaussianBlur
+
+public typealias feImage = SVG_Standard::SVG_Standard.Filters.Image
+
+public typealias feMerge = SVG_Standard::SVG_Standard.Filters.Merge
+
+public typealias feMergeNode = SVG_Standard::SVG_Standard.Filters.MergeNode
+
+public typealias feMorphology = SVG_Standard::SVG_Standard.Filters.Morphology
+
+public typealias feOffset = SVG_Standard::SVG_Standard.Filters.Offset
+
+public typealias feTile = SVG_Standard::SVG_Standard.Filters.Tile
+
+public typealias feTurbulence = SVG_Standard::SVG_Standard.Filters.Turbulence
+
+public typealias animate = SVG_Standard::SVG_Standard.Animation.Animate
+
+public typealias set = SVG_Standard::SVG_Standard.Animation.Set
+
+public typealias animateMotion = SVG_Standard::SVG_Standard.Animation.AnimateMotion
+
+public typealias animateTransform = SVG_Standard::SVG_Standard.Animation.AnimateTransform
+
+public typealias mpath = SVG_Standard::SVG_Standard.Animation.MPath
