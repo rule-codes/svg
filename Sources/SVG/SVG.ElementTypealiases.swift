@@ -54,3 +54,13 @@ public typealias title = SVG_Standard::SVG_Standard.Document.Title
 public typealias desc = SVG_Standard::SVG_Standard.Document.Description
 
 public typealias metadata = SVG_Standard::SVG_Standard.Document.Metadata
+
+public typealias a = SVG_Standard::SVG_Standard.Linking.Anchor
+
+public typealias view = SVG_Standard::SVG_Standard.Linking.View
+
+public typealias textPath = SVG_Standard::SVG_Standard.Text.TextPath
+
+public typealias style = SVG_Standard::SVG_Standard.Styling.Style
+
+public typealias script = SVG_Standard::SVG_Standard.Scripting.Script
