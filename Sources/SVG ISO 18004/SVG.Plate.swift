@@ -33,9 +33,9 @@
                     )
                 )
             ) {
-                rect(x: 0, y: 0, width: .init(Double(symbol.extent)), height: .init(Double(symbol.extent)))
+                SVG.rect(x: 0, y: 0, width: .init(Double(symbol.extent)), height: .init(Double(symbol.extent)))
                     .attribute("fill", "#fff")
-                path(d: symbol.d)
+                SVG.path(d: symbol.d)
                     .attribute("fill", "#000")
             }
             .attribute("shape-rendering", "crispEdges")

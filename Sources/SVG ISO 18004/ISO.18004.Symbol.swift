@@ -19,7 +19,7 @@
                     )
                 )
             ) {
-                path(d: self.d)
+                SVG.path(d: self.d)
                     .attribute("shape-rendering", "crispEdges")
             }
         }

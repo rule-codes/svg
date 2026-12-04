@@ -7,7 +7,7 @@ extension SVG_Rendering::SVG {
     ///
     /// ```swift
     /// let document = SVG.Document(svg(width: 100, height: 100)) {
-    ///     circle(cx: 50, cy: 50, r: 40)
+    ///     SVG.circle(cx: 50, cy: 50, r: 40)
     /// }
     /// ```
     public struct Document<Content: SVG_Rendering::SVG.View>: SVG_Rendering::SVG.View {

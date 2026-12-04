@@ -9,7 +9,7 @@ struct `Container Elements Tests` {
     @Test
     func `SVG root element renders correctly`() {
         let svgElement = svg(width: 200, height: 100) {
-            circle(cx: 50, cy: 50, r: 40)
+            SVG.circle(cx: 50, cy: 50, r: 40)
                 .fill(.named("red"))
         }
 
@@ -23,7 +23,7 @@ struct `Container Elements Tests` {
 
     @Test
     func `Group element renders correctly`() {
-        let svgElement = g()
+        let svgElement = SVG.g()
             .transform([.translate(x: 50, y: 50)])
 
         let rendered = String(svgElement)
@@ -34,10 +34,10 @@ struct `Container Elements Tests` {
 
     @Test
     func `Group with nested content renders correctly`() {
-        let svgElement = g {
-            circle(cx: 0, cy: 0, r: 25)
+        let svgElement = SVG.g {
+            SVG.circle(cx: 0, cy: 0, r: 25)
                 .fill(.named("blue"))
-            rect(x: -10, y: -10, width: 20, height: 20)
+            SVG.rect(x: -10, y: -10, width: 20, height: 20)
                 .fill(.named("white"))
         }
 
@@ -51,7 +51,7 @@ struct `Container Elements Tests` {
     @Test
     func `Nested groups render correctly`() {
         let svgElement = svg(width: 300, height: 200) {
-            g()
+            SVG.g()
                 .transform([.scale(x: 2)])
         }
 
@@ -62,13 +62,13 @@ struct `Container Elements Tests` {
     @Test
     func `Defs element renders correctly`() {
         let svgElement = svg {
-            defs {
-                linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
-                    stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0))
-                    stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0))
+            SVG.defs {
+                SVG.linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
+                    SVG.stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0))
+                    SVG.stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0))
                 }
             }
-            circle(cx: 50, cy: 50, r: 40)
+            SVG.circle(cx: 50, cy: 50, r: 40)
                 .fill(.server(id: "myGradient"))
         }
 
@@ -85,16 +85,16 @@ struct `Container Elements Tests` {
     func `Symbol and use elements render correctly`() throws {
         let reference = try IETF.RFC.`3987`.IRI.Reference("#mySymbol")
         let svgElement = svg {
-            defs {
-                symbol(
+            SVG.defs {
+                SVG.symbol(
                     id: "mySymbol",
                     viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 100, height: 100)
                 ) {
-                    circle(cx: 50, cy: 50, r: 40)
+                    SVG.circle(cx: 50, cy: 50, r: 40)
                         .fill(.named("green"))
                 }
             }
-            use(href: reference, x: 10, y: 10, width: 100, height: 100)
+            SVG.use(href: reference, x: 10, y: 10, width: 100, height: 100)
         }
 
         let rendered = String(svgElement)

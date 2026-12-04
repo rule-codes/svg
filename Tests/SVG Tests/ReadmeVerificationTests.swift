@@ -8,19 +8,19 @@ struct `README Verification` {
     @Test
     func `Overview example`() {
         let logo = svg(width: 200, height: 200) {
-            defs {
-                linearGradient(id: "gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
-                    stop(offset: .percentage(0), stopColor: .hex("FF6B6B"))
-                    stop(offset: .percentage(100), stopColor: .hex("4ECDC4"))
+            SVG.defs {
+                SVG.linearGradient(id: "gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
+                    SVG.stop(offset: .percentage(0), stopColor: .hex("FF6B6B"))
+                    SVG.stop(offset: .percentage(100), stopColor: .hex("4ECDC4"))
                 }
             }
 
-            circle(cx: 100, cy: 100, r: 80)
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "gradient"))
                 .stroke(.hex("333"))
                 .strokeWidth(2)
 
-            text(x: 100, y: 105) { "Swift" }
+            SVG.text(x: 100, y: 105) { "Swift" }
                 .fontSize(24)
                 .fontFamily([.systemUI, .sansSerif])
                 .textAnchor(.middle)
@@ -40,9 +40,9 @@ struct `README Verification` {
     @Test
     func `Quick Start example`() {
         let icon = svg(viewBox: .init(minX: 0, minY: 0, width: 24, height: 24)) {
-            path(d: "M12 2L2 7l10 5 10-5-10-5z")
+            SVG.path(d: "M12 2L2 7l10 5 10-5-10-5z")
                 .fill(.currentColor)
-            path(d: "M2 17l10 5 10-5-10-5z")
+            SVG.path(d: "M2 17l10 5 10-5-10-5z")
                 .fill(.currentColor)
                 .opacity(0.7)
         }
@@ -60,12 +60,12 @@ struct `README Verification` {
     @Test
     func `Basic shapes example`() {
         let basicShapes = svg(width: 200, height: 200) {
-            circle(cx: 50, cy: 50, r: 40)
+            SVG.circle(cx: 50, cy: 50, r: 40)
                 .fill(.named("red"))
                 .stroke(.named("black"))
                 .strokeWidth(2)
 
-            rect(x: 100, y: 10, width: 80, height: 60)
+            SVG.rect(x: 100, y: 10, width: 80, height: 60)
                 .rx(5)
                 .fill(.named("blue"))
                 .opacity(0.5)
@@ -93,14 +93,14 @@ struct `README Verification` {
     @Test
     func `Gradients example`() {
         let gradientExample = svg(width: 200, height: 200) {
-            defs {
-                linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
-                    stop(offset: .percentage(0), stopColor: .named("red"))
-                    stop(offset: .percentage(100), stopColor: .named("blue"))
+            SVG.defs {
+                SVG.linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
+                    SVG.stop(offset: .percentage(0), stopColor: .named("red"))
+                    SVG.stop(offset: .percentage(100), stopColor: .named("blue"))
                 }
             }
 
-            circle(cx: 100, cy: 100, r: 80)
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "myGradient"))
         }
 
@@ -125,7 +125,7 @@ struct `README Verification` {
     @Test
     func `Text elements example`() {
         let textExample = svg(width: 200, height: 100) {
-            text(x: 100, y: 50) { "Hello SVG" }
+            SVG.text(x: 100, y: 50) { "Hello SVG" }
                 .fontSize(24)
                 .fontFamily([.systemUI, .sansSerif])
                 .textAnchor(.middle)
@@ -149,7 +149,7 @@ struct `README Verification` {
     @Test
     func `Testing example`() {
         let logo = svg(width: 100, height: 100) {
-            circle(cx: 50, cy: 50, r: 45)
+            SVG.circle(cx: 50, cy: 50, r: 45)
                 .fill(.named("blue"))
         }
 

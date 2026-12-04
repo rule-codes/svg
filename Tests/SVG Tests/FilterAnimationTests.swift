@@ -9,23 +9,23 @@ struct `Filter and Animation Tests` {
     @Test
     func `An accessible chart with a drop shadow, a pulse and a fitted label`() throws {
         let drawing = SVG.Document(svg(viewBox: .init(minX: 0, minY: 0, width: 100, height: 100), preserveAspectRatio: .xMidYMidMeet)) {
-            defs {
-                filter(id: "shadow") {
-                    feGaussianBlur(in: .sourceAlpha, stdDeviation: 2, result: "blur")
-                    feOffset(in: "blur", dx: 1, dy: 1, result: "moved")
-                    feMerge {
-                        feMergeNode(in: "moved")
-                        feMergeNode(in: .sourceGraphic)
+            SVG.defs {
+                SVG.filter(id: "shadow") {
+                    SVG.feGaussianBlur(in: .sourceAlpha, stdDeviation: 2, result: "blur")
+                    SVG.feOffset(in: "blur", dx: 1, dy: 1, result: "moved")
+                    SVG.feMerge {
+                        SVG.feMergeNode(in: "moved")
+                        SVG.feMergeNode(in: .sourceGraphic)
                     }
                 }
             }
-            circle(cx: 50, cy: 50, r: 10) {
-                animate(attributeName: "r", dur: .seconds(2), repeatCount: .indefinite, values: "10;12;10")
+            SVG.circle(cx: 50, cy: 50, r: 10) {
+                SVG.animate(attributeName: "r", dur: .seconds(2), repeatCount: .indefinite, values: "10;12;10")
             }
             .filter(id: "shadow")
             .role(.graphicsSymbol)
             .ariaLabel("Live")
-            text(x: 50, y: 90, textLength: 80, lengthAdjust: .spacing, content: "Status")
+            SVG.text(x: 50, y: 90, textLength: 80, lengthAdjust: .spacing, content: "Status")
                 .paintOrder(.init(.stroke))
                 .class("label")
         }
@@ -47,13 +47,13 @@ struct `Filter and Animation Tests` {
     func `A shape moves along a path and a set changes it on click`() throws {
         let track = try IETF.RFC.`3987`.IRI.Reference("#track")
         let rendered = String(
-            g {
-                path(d: "M0,0 L100,0").id("track")
-                rect(x: 0, y: 0, width: 4, height: 4) {
-                    animateMotion(rotate: .auto, dur: .seconds(3)) {
-                        mpath(href: track)
+            SVG.g {
+                SVG.path(d: "M0,0 L100,0").id("track")
+                SVG.rect(x: 0, y: 0, width: 4, height: 4) {
+                    SVG.animateMotion(rotate: .auto, dur: .seconds(3)) {
+                        SVG.mpath(href: track)
                     }
-                    set(attributeName: "fill", to: "red", begin: "click")
+                    SVG.set(attributeName: "fill", to: "red", begin: "click")
                 }
             }
         )

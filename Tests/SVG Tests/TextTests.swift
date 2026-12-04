@@ -7,7 +7,7 @@ struct `Text Elements Tests` {
 
     @Test
     func `Text element renders correctly`() {
-        let svgElement = text(x: 10, y: 30) { "Hello, World!" }
+        let svgElement = SVG.text(x: 10, y: 30) { "Hello, World!" }
             .fontFamily(["Arial"])
             .fontSize(20)
             .fill(.named("black"))
@@ -24,9 +24,9 @@ struct `Text Elements Tests` {
 
     @Test
     func `Text with tspan renders correctly`() {
-        let svgElement = text(x: 10, y: 30) {
-            tspan { "First line" }
-            tspan(x: 10, dy: 20) { "Second line" }
+        let svgElement = SVG.text(x: 10, y: 30) {
+            SVG.tspan { "First line" }
+            SVG.tspan(x: 10, dy: 20) { "Second line" }
         }
         .fontSize(14)
 
@@ -42,7 +42,7 @@ struct `Text Elements Tests` {
 
     @Test
     func `Text with rotate attribute renders correctly`() {
-        let svgElement = text(x: 100, y: 100) { "Rotated" }
+        let svgElement = SVG.text(x: 100, y: 100) { "Rotated" }
             .attribute("rotate", "0 15 30 45 60")
             .fill(.named("purple"))
 
@@ -53,7 +53,7 @@ struct `Text Elements Tests` {
 
     @Test
     func `Text anchor renders correctly`() {
-        let svgElement = text(x: 150, y: 50) { "Centered" }
+        let svgElement = SVG.text(x: 150, y: 50) { "Centered" }
             .textAnchor(.middle)
             .fill(.named("blue"))
 
