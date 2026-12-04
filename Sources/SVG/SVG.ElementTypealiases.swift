@@ -29,15 +29,15 @@ public typealias text = W3C.SVG.`2`.Text.Text
 
 public typealias tspan = W3C.SVG.`2`.Text.TSpan
 
-public typealias linearGradient = W3C.SVG.`2`.Paint.LinearGradient
+public typealias linearGradient = W3C.SVG.`2`.Paint.Gradient.Linear
 
-public typealias radialGradient = W3C.SVG.`2`.Paint.RadialGradient
+public typealias radialGradient = W3C.SVG.`2`.Paint.Gradient.Radial
 
 public typealias stop = W3C.SVG.`2`.Paint.Stop
 
 public typealias pattern = W3C.SVG.`2`.Paint.Pattern
 
-public typealias clipPath = W3C.SVG.`2`.Painting.ClipPath
+public typealias clipPath = W3C.SVG.`2`.Painting.Clip
 
 public typealias mask = W3C.SVG.`2`.Painting.Mask
 
@@ -59,7 +59,7 @@ public typealias a = W3C.SVG.`2`.Linking.Anchor
 
 public typealias view = W3C.SVG.`2`.Linking.View
 
-public typealias textPath = W3C.SVG.`2`.Text.TextPath
+public typealias textPath = W3C.SVG.`2`.Text.Path
 
 public typealias style = W3C.SVG.`2`.Styling.Style
 
@@ -69,7 +69,7 @@ public typealias filter = W3C.SVG.`2`.Filters.Filter
 
 public typealias feBlend = W3C.SVG.`2`.Filters.Blend
 
-public typealias feColorMatrix = W3C.SVG.`2`.Filters.ColorMatrix
+public typealias feColorMatrix = W3C.SVG.`2`.Filters.Color.Matrix
 
 public typealias feComponentTransfer = W3C.SVG.`2`.Filters.ComponentTransfer
 
@@ -121,8 +121,8 @@ public typealias animate = W3C.SVG.`2`.Animation.Animate
 
 public typealias set = W3C.SVG.`2`.Animation.Set
 
-public typealias animateMotion = W3C.SVG.`2`.Animation.AnimateMotion
+public typealias animateMotion = W3C.SVG.`2`.Animation.Motion
 
-public typealias animateTransform = W3C.SVG.`2`.Animation.AnimateTransform
+public typealias animateTransform = W3C.SVG.`2`.Animation.Transform
 
 public typealias mpath = W3C.SVG.`2`.Animation.MPath
