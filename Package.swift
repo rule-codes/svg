@@ -16,11 +16,10 @@ let package = Package(
         .library(name: "SVG ISO 18004", targets: ["SVG ISO 18004"]),
     ],
     traits: [
-        .default(enabledTraits: ["ISO_18004"]),
         .trait(
             name: "ISO_18004",
             description: "SVG ISO 18004: a QR code symbol from swift-iso-18004, drawn as SVG"
-        ),
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
