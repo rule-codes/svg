@@ -1,4 +1,4 @@
-public import SVG_Rendering
+public import SVG_Render
 public import Test
 
 extension Test::Test.Snapshot.Strategy where Value: SVG.View, Format == String {

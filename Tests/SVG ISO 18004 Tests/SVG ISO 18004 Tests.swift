@@ -11,7 +11,7 @@
                 ISO.`18004`.Symbol(
                     Array(text.utf8),
                     level: .medium,
-                    version: version.flatMap(ISO.`18004`.Version.init)
+                    version: version.flatMap { ISO.`18004`.Version(Cardinal(UInt(exactly: $0) ?? .max)) }
                 )
             )
         }

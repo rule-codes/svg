@@ -26,7 +26,7 @@ let package = Package(
             name: "SVG Test Support",
             dependencies: [
                 .product(name: "SVG", package: "svg"),
-                .product(name: "SVG Rendering", package: "svg-render"),
+                .product(name: "SVG Render", package: "svg-render"),
                 .product(name: "Test", package: "test"),
                 .product(
                     name: "Space",

@@ -35,7 +35,7 @@ let package = Package(
         .target(
             name: "SVG",
             dependencies: [
-                .product(name: "SVG Rendering", package: "svg-render"),
+                .product(name: "SVG Render", package: "svg-render"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
             ]
         ),
@@ -43,7 +43,7 @@ let package = Package(
             name: "SVG ISO 18004",
             dependencies: [
                 .target(name: "SVG"),
-                .product(name: "SVG Rendering", package: "svg-render"),
+                .product(name: "SVG Render", package: "svg-render"),
                 .product(
                     name: "ISO 18004",
                     package: "iso-18004"
@@ -54,7 +54,7 @@ let package = Package(
             name: "SVG Tests",
             dependencies: [
                 .target(name: "SVG"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(
                     name: "Space",
                     package: "space"

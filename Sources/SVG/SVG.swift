@@ -1,7 +1,7 @@
-import SVG_Rendering
+import SVG_Render
 import W3C_SVG
 
-extension SVG_Rendering::SVG {
+extension SVG_Render::SVG {
     public typealias circle = W3C.SVG.`2`.Shapes.Circle
 
     public typealias rect = W3C.SVG.`2`.Shapes.Rectangle
@@ -130,187 +130,187 @@ extension SVG_Rendering::SVG {
 public typealias svg = W3C.SVG.`2`.Document.SVG
 
 @available(*, deprecated, renamed: "SVG.circle")
-public typealias circle = SVG_Rendering::SVG.circle
+public typealias circle = SVG_Render::SVG.circle
 
 @available(*, deprecated, renamed: "SVG.rect")
-public typealias rect = SVG_Rendering::SVG.rect
+public typealias rect = SVG_Render::SVG.rect
 
 @available(*, deprecated, renamed: "SVG.ellipse")
-public typealias ellipse = SVG_Rendering::SVG.ellipse
+public typealias ellipse = SVG_Render::SVG.ellipse
 
 @available(*, deprecated, renamed: "SVG.line")
-public typealias line = SVG_Rendering::SVG.line
+public typealias line = SVG_Render::SVG.line
 
 @available(*, deprecated, renamed: "SVG.polygon")
-public typealias polygon = SVG_Rendering::SVG.polygon
+public typealias polygon = SVG_Render::SVG.polygon
 
 @available(*, deprecated, renamed: "SVG.polyline")
-public typealias polyline = SVG_Rendering::SVG.polyline
+public typealias polyline = SVG_Render::SVG.polyline
 
 @available(*, deprecated, renamed: "SVG.path")
-public typealias path = SVG_Rendering::SVG.path
+public typealias path = SVG_Render::SVG.path
 
 @available(*, deprecated, renamed: "SVG.g")
-public typealias g = SVG_Rendering::SVG.g
+public typealias g = SVG_Render::SVG.g
 
 @available(*, deprecated, renamed: "SVG.defs")
-public typealias defs = SVG_Rendering::SVG.defs
+public typealias defs = SVG_Render::SVG.defs
 
 @available(*, deprecated, renamed: "SVG.symbol")
-public typealias symbol = SVG_Rendering::SVG.symbol
+public typealias symbol = SVG_Render::SVG.symbol
 
 @available(*, deprecated, renamed: "SVG.use")
-public typealias use = SVG_Rendering::SVG.use
+public typealias use = SVG_Render::SVG.use
 
 @available(*, deprecated, renamed: "SVG.text")
-public typealias text = SVG_Rendering::SVG.text
+public typealias text = SVG_Render::SVG.text
 
 @available(*, deprecated, renamed: "SVG.tspan")
-public typealias tspan = SVG_Rendering::SVG.tspan
+public typealias tspan = SVG_Render::SVG.tspan
 
 @available(*, deprecated, renamed: "SVG.linearGradient")
-public typealias linearGradient = SVG_Rendering::SVG.linearGradient
+public typealias linearGradient = SVG_Render::SVG.linearGradient
 
 @available(*, deprecated, renamed: "SVG.radialGradient")
-public typealias radialGradient = SVG_Rendering::SVG.radialGradient
+public typealias radialGradient = SVG_Render::SVG.radialGradient
 
 @available(*, deprecated, renamed: "SVG.stop")
-public typealias stop = SVG_Rendering::SVG.stop
+public typealias stop = SVG_Render::SVG.stop
 
 @available(*, deprecated, renamed: "SVG.pattern")
-public typealias pattern = SVG_Rendering::SVG.pattern
+public typealias pattern = SVG_Render::SVG.pattern
 
 @available(*, deprecated, renamed: "SVG.clipPath")
-public typealias clipPath = SVG_Rendering::SVG.clipPath
+public typealias clipPath = SVG_Render::SVG.clipPath
 
 @available(*, deprecated, renamed: "SVG.mask")
-public typealias mask = SVG_Rendering::SVG.mask
+public typealias mask = SVG_Render::SVG.mask
 
 @available(*, deprecated, renamed: "SVG.marker")
-public typealias marker = SVG_Rendering::SVG.marker
+public typealias marker = SVG_Render::SVG.marker
 
 @available(*, deprecated, renamed: "SVG.image")
-public typealias image = SVG_Rendering::SVG.image
+public typealias image = SVG_Render::SVG.image
 
 @available(*, deprecated, renamed: "SVG.foreignObject")
-public typealias foreignObject = SVG_Rendering::SVG.foreignObject
+public typealias foreignObject = SVG_Render::SVG.foreignObject
 
 @available(*, deprecated, renamed: "SVG.switch")
-public typealias `switch` = SVG_Rendering::SVG.`switch`
+public typealias `switch` = SVG_Render::SVG.`switch`
 
 @available(*, deprecated, renamed: "SVG.title")
-public typealias title = SVG_Rendering::SVG.title
+public typealias title = SVG_Render::SVG.title
 
 @available(*, deprecated, renamed: "SVG.desc")
-public typealias desc = SVG_Rendering::SVG.desc
+public typealias desc = SVG_Render::SVG.desc
 
 @available(*, deprecated, renamed: "SVG.metadata")
-public typealias metadata = SVG_Rendering::SVG.metadata
+public typealias metadata = SVG_Render::SVG.metadata
 
 @available(*, deprecated, renamed: "SVG.a")
-public typealias a = SVG_Rendering::SVG.a
+public typealias a = SVG_Render::SVG.a
 
 @available(*, deprecated, renamed: "SVG.view")
-public typealias view = SVG_Rendering::SVG.view
+public typealias view = SVG_Render::SVG.view
 
 @available(*, deprecated, renamed: "SVG.textPath")
-public typealias textPath = SVG_Rendering::SVG.textPath
+public typealias textPath = SVG_Render::SVG.textPath
 
 @available(*, deprecated, renamed: "SVG.style")
-public typealias style = SVG_Rendering::SVG.style
+public typealias style = SVG_Render::SVG.style
 
 @available(*, deprecated, renamed: "SVG.script")
-public typealias script = SVG_Rendering::SVG.script
+public typealias script = SVG_Render::SVG.script
 
 @available(*, deprecated, renamed: "SVG.filter")
-public typealias filter = SVG_Rendering::SVG.filter
+public typealias filter = SVG_Render::SVG.filter
 
 @available(*, deprecated, renamed: "SVG.feBlend")
-public typealias feBlend = SVG_Rendering::SVG.feBlend
+public typealias feBlend = SVG_Render::SVG.feBlend
 
 @available(*, deprecated, renamed: "SVG.feColorMatrix")
-public typealias feColorMatrix = SVG_Rendering::SVG.feColorMatrix
+public typealias feColorMatrix = SVG_Render::SVG.feColorMatrix
 
 @available(*, deprecated, renamed: "SVG.feComponentTransfer")
-public typealias feComponentTransfer = SVG_Rendering::SVG.feComponentTransfer
+public typealias feComponentTransfer = SVG_Render::SVG.feComponentTransfer
 
 @available(*, deprecated, renamed: "SVG.feFuncR")
-public typealias feFuncR = SVG_Rendering::SVG.feFuncR
+public typealias feFuncR = SVG_Render::SVG.feFuncR
 
 @available(*, deprecated, renamed: "SVG.feFuncG")
-public typealias feFuncG = SVG_Rendering::SVG.feFuncG
+public typealias feFuncG = SVG_Render::SVG.feFuncG
 
 @available(*, deprecated, renamed: "SVG.feFuncB")
-public typealias feFuncB = SVG_Rendering::SVG.feFuncB
+public typealias feFuncB = SVG_Render::SVG.feFuncB
 
 @available(*, deprecated, renamed: "SVG.feFuncA")
-public typealias feFuncA = SVG_Rendering::SVG.feFuncA
+public typealias feFuncA = SVG_Render::SVG.feFuncA
 
 @available(*, deprecated, renamed: "SVG.feComposite")
-public typealias feComposite = SVG_Rendering::SVG.feComposite
+public typealias feComposite = SVG_Render::SVG.feComposite
 
 @available(*, deprecated, renamed: "SVG.feConvolveMatrix")
-public typealias feConvolveMatrix = SVG_Rendering::SVG.feConvolveMatrix
+public typealias feConvolveMatrix = SVG_Render::SVG.feConvolveMatrix
 
 @available(*, deprecated, renamed: "SVG.feDiffuseLighting")
-public typealias feDiffuseLighting = SVG_Rendering::SVG.feDiffuseLighting
+public typealias feDiffuseLighting = SVG_Render::SVG.feDiffuseLighting
 
 @available(*, deprecated, renamed: "SVG.feSpecularLighting")
-public typealias feSpecularLighting = SVG_Rendering::SVG.feSpecularLighting
+public typealias feSpecularLighting = SVG_Render::SVG.feSpecularLighting
 
 @available(*, deprecated, renamed: "SVG.feDistantLight")
-public typealias feDistantLight = SVG_Rendering::SVG.feDistantLight
+public typealias feDistantLight = SVG_Render::SVG.feDistantLight
 
 @available(*, deprecated, renamed: "SVG.fePointLight")
-public typealias fePointLight = SVG_Rendering::SVG.fePointLight
+public typealias fePointLight = SVG_Render::SVG.fePointLight
 
 @available(*, deprecated, renamed: "SVG.feSpotLight")
-public typealias feSpotLight = SVG_Rendering::SVG.feSpotLight
+public typealias feSpotLight = SVG_Render::SVG.feSpotLight
 
 @available(*, deprecated, renamed: "SVG.feDisplacementMap")
-public typealias feDisplacementMap = SVG_Rendering::SVG.feDisplacementMap
+public typealias feDisplacementMap = SVG_Render::SVG.feDisplacementMap
 
 @available(*, deprecated, renamed: "SVG.feDropShadow")
-public typealias feDropShadow = SVG_Rendering::SVG.feDropShadow
+public typealias feDropShadow = SVG_Render::SVG.feDropShadow
 
 @available(*, deprecated, renamed: "SVG.feFlood")
-public typealias feFlood = SVG_Rendering::SVG.feFlood
+public typealias feFlood = SVG_Render::SVG.feFlood
 
 @available(*, deprecated, renamed: "SVG.feGaussianBlur")
-public typealias feGaussianBlur = SVG_Rendering::SVG.feGaussianBlur
+public typealias feGaussianBlur = SVG_Render::SVG.feGaussianBlur
 
 @available(*, deprecated, renamed: "SVG.feImage")
-public typealias feImage = SVG_Rendering::SVG.feImage
+public typealias feImage = SVG_Render::SVG.feImage
 
 @available(*, deprecated, renamed: "SVG.feMerge")
-public typealias feMerge = SVG_Rendering::SVG.feMerge
+public typealias feMerge = SVG_Render::SVG.feMerge
 
 @available(*, deprecated, renamed: "SVG.feMergeNode")
-public typealias feMergeNode = SVG_Rendering::SVG.feMergeNode
+public typealias feMergeNode = SVG_Render::SVG.feMergeNode
 
 @available(*, deprecated, renamed: "SVG.feMorphology")
-public typealias feMorphology = SVG_Rendering::SVG.feMorphology
+public typealias feMorphology = SVG_Render::SVG.feMorphology
 
 @available(*, deprecated, renamed: "SVG.feOffset")
-public typealias feOffset = SVG_Rendering::SVG.feOffset
+public typealias feOffset = SVG_Render::SVG.feOffset
 
 @available(*, deprecated, renamed: "SVG.feTile")
-public typealias feTile = SVG_Rendering::SVG.feTile
+public typealias feTile = SVG_Render::SVG.feTile
 
 @available(*, deprecated, renamed: "SVG.feTurbulence")
-public typealias feTurbulence = SVG_Rendering::SVG.feTurbulence
+public typealias feTurbulence = SVG_Render::SVG.feTurbulence
 
 @available(*, deprecated, renamed: "SVG.animate")
-public typealias animate = SVG_Rendering::SVG.animate
+public typealias animate = SVG_Render::SVG.animate
 
 @available(*, deprecated, renamed: "SVG.set")
-public typealias set = SVG_Rendering::SVG.set
+public typealias set = SVG_Render::SVG.set
 
 @available(*, deprecated, renamed: "SVG.animateMotion")
-public typealias animateMotion = SVG_Rendering::SVG.animateMotion
+public typealias animateMotion = SVG_Render::SVG.animateMotion
 
 @available(*, deprecated, renamed: "SVG.animateTransform")
-public typealias animateTransform = SVG_Rendering::SVG.animateTransform
+public typealias animateTransform = SVG_Render::SVG.animateTransform
 
 @available(*, deprecated, renamed: "SVG.mpath")
-public typealias mpath = SVG_Rendering::SVG.mpath
+public typealias mpath = SVG_Render::SVG.mpath
