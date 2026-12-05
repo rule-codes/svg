@@ -7,7 +7,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Circle renders correctly`() {
-        let svg = circle(cx: 50, cy: 50, r: 40)
+        let svg = SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(3)
@@ -25,7 +25,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Rectangle renders correctly`() {
-        let svg = rect(x: 10, y: 20, width: 100, height: 50)
+        let svg = SVG.rect(x: 10, y: 20, width: 100, height: 50)
             .rx(5)
             .fill(.named("blue"))
             .opacity(0.5)
@@ -44,7 +44,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Ellipse renders correctly`() {
-        let svg = ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+        let svg = SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
             .fill(.named("green"))
 
         let rendered = String(svg)
@@ -59,7 +59,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Line renders correctly`() {
-        let svg = line(x1: 0, y1: 0, x2: 100, y2: 100)
+        let svg = SVG.line(x1: 0, y1: 0, x2: 100, y2: 100)
             .stroke(.named("red"))
             .strokeWidth(2)
 
@@ -76,7 +76,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Polygon renders correctly`() {
-        let svg = polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
+        let svg = SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
             .fill(.named("lime"))
             .stroke(.named("purple"))
             .strokeWidth(1)
@@ -92,7 +92,7 @@ struct `Basic Shapes Tests` {
 
     @Test
     func `Polyline renders correctly`() {
-        let svg = polyline(points: "20,20 40,25 60,40 80,120 120,140 200,180")
+        let svg = SVG.polyline(points: "20,20 40,25 60,40 80,120 120,140 200,180")
             .fill(.none)
             .stroke(.named("black"))
             .strokeWidth(3)

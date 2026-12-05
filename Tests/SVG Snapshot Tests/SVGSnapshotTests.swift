@@ -8,7 +8,7 @@ struct `SVG Snapshot Tests` {
     func `Circle element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 100, height: 100) {
-                circle(cx: 50, cy: 50, r: 40)
+                SVG.circle(cx: 50, cy: 50, r: 40)
                     .fill(.named("red"))
                     .stroke(.named("black"))
                     .strokeWidth(2)
@@ -27,7 +27,7 @@ struct `SVG Snapshot Tests` {
     func `Rectangle element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 120, height: 80) {
-                rect(x: 10, y: 10, width: 100, height: 60)
+                SVG.rect(x: 10, y: 10, width: 100, height: 60)
                     .rx(5)
                     .ry(5)
                     .fill(.named("blue"))
@@ -47,7 +47,7 @@ struct `SVG Snapshot Tests` {
     func `Ellipse element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
-                ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+                SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
                     .fill(.named("green"))
                     .strokeWidth(3)
                     .stroke(.named("purple"))
@@ -66,7 +66,7 @@ struct `SVG Snapshot Tests` {
     func `Line element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                line(x1: 10, y1: 10, x2: 190, y2: 190)
+                SVG.line(x1: 10, y1: 10, x2: 190, y2: 190)
                     .stroke(.named("red"))
                     .strokeWidth(2)
                     .strokeDasharray([5, 5])
@@ -85,7 +85,7 @@ struct `SVG Snapshot Tests` {
     func `Polygon element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
+                SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
                     .fill(.named("lime"))
                     .stroke(.named("purple"))
                     .strokeWidth(1)
@@ -104,7 +104,7 @@ struct `SVG Snapshot Tests` {
     func `Polyline element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                polyline(points: "20,20 40,25 60,40 80,120 120,140 200,180")
+                SVG.polyline(points: "20,20 40,25 60,40 80,120 120,140 200,180")
                     .fill(.none)
                     .stroke(.named("black"))
                     .strokeWidth(3)
@@ -123,7 +123,7 @@ struct `SVG Snapshot Tests` {
     func `Path element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                path(d: "M 10 10 L 90 10 L 50 80 Z")
+                SVG.path(d: "M 10 10 L 90 10 L 50 80 Z")
                     .fill(.named("orange"))
                     .stroke(.named("black"))
             }
@@ -141,11 +141,11 @@ struct `SVG Snapshot Tests` {
     func `Group element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                g {
-                    circle(cx: 50, cy: 50, r: 30)
+                SVG.g {
+                    SVG.circle(cx: 50, cy: 50, r: 30)
                         .fill(.named("red"))
                         .opacity(0.5)
-                    rect(x: 100, y: 100, width: 80, height: 60)
+                    SVG.rect(x: 100, y: 100, width: 80, height: 60)
                         .fill(.named("red"))
                         .opacity(0.5)
                 }
@@ -168,17 +168,17 @@ struct `SVG Snapshot Tests` {
     func `Nested groups snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 300, height: 200) {
-                g {
-                    g {
-                        circle(cx: 0, cy: 0, r: 20)
+                SVG.g {
+                    SVG.g {
+                        SVG.circle(cx: 0, cy: 0, r: 20)
                             .fill(.named("blue"))
-                        rect(x: 30, y: -10, width: 40, height: 20)
+                        SVG.rect(x: 30, y: -10, width: 40, height: 20)
                             .fill(.named("blue"))
                     }
                     .transform([.translate(x: 50, y: 50)])
 
-                    g {
-                        rect(x: -15, y: -15, width: 30, height: 30)
+                    SVG.g {
+                        SVG.rect(x: -15, y: -15, width: 30, height: 30)
                             .fill(.named("green"))
                     }
                     .transform([.rotate(angle: 45)])
@@ -208,7 +208,7 @@ struct `SVG Snapshot Tests` {
     func `Text element snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
-                text(x: 10, y: 30) {
+                SVG.text(x: 10, y: 30) {
                     "Hello, SVG!"
                 }
                 .fontFamily(["Arial"])
@@ -229,13 +229,13 @@ struct `SVG Snapshot Tests` {
     func `Text with tspan snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
-                text(x: 10, y: 30) {
-                    tspan { "First line" }
-                    tspan(x: 10, dy: 20) {
+                SVG.text(x: 10, y: 30) {
+                    SVG.tspan { "First line" }
+                    SVG.tspan(x: 10, dy: 20) {
                         "Second line"
                     }
                     .fill(.named("red"))
-                    tspan(x: 10, dy: 20) {
+                    SVG.tspan(x: 10, dy: 20) {
                         "Third line"
                     }
                     .fontWeight(.bold)
@@ -262,20 +262,20 @@ struct `SVG Snapshot Tests` {
     func `Linear gradient snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
-                defs {
-                    linearGradient(
+                SVG.defs {
+                    SVG.linearGradient(
                         id: "grad1",
                         x1: .percentage(0),
                         y1: .percentage(0),
                         x2: .percentage(100),
                         y2: .percentage(0)
                     ) {
-                        stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0))
-                        stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0))
+                        SVG.stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0))
+                        SVG.stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0))
                     }
                 }
 
-                rect(x: 10, y: 10, width: 180, height: 80)
+                SVG.rect(x: 10, y: 10, width: 180, height: 80)
                     .fill(.server(id: "grad1"))
             }
         } matches: {
@@ -300,19 +300,19 @@ struct `SVG Snapshot Tests` {
     func `Radial gradient snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                defs {
-                    radialGradient(
+                SVG.defs {
+                    SVG.radialGradient(
                         id: "grad2",
                         cx: .percentage(50),
                         cy: .percentage(50),
                         r: .percentage(50)
                     ) {
-                        stop(offset: .percentage(0), stopColor: .named("white"))
-                        stop(offset: .percentage(100), stopColor: .named("blue"))
+                        SVG.stop(offset: .percentage(0), stopColor: .named("white"))
+                        SVG.stop(offset: .percentage(100), stopColor: .named("blue"))
                     }
                 }
 
-                circle(cx: 100, cy: 100, r: 80)
+                SVG.circle(cx: 100, cy: 100, r: 80)
                     .fill(.server(id: "grad2"))
             }
         } matches: {
@@ -337,7 +337,7 @@ struct `SVG Snapshot Tests` {
     func `Transform combinations snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 300, height: 300) {
-                rect(x: 50, y: 50, width: 100, height: 100)
+                SVG.rect(x: 50, y: 50, width: 100, height: 100)
                     .fill(.named("red"))
                     .transform([.translate(x: 100, y: 100), .rotate(angle: 45), .scale(x: 0.5, y: 0.5)])
             }
@@ -355,13 +355,13 @@ struct `SVG Snapshot Tests` {
     func `ClipPath snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                defs {
-                    clipPath(id: "clip1") {
-                        circle(cx: 100, cy: 100, r: 50)
+                SVG.defs {
+                    SVG.clipPath(id: "clip1") {
+                        SVG.circle(cx: 100, cy: 100, r: 50)
                     }
                 }
 
-                rect(x: 0, y: 0, width: 200, height: 200)
+                SVG.rect(x: 0, y: 0, width: 200, height: 200)
                     .fill(.named("blue"))
                     .clipPath(id: "clip1")
             }
@@ -385,16 +385,16 @@ struct `SVG Snapshot Tests` {
     func `Mask snapshot`() {
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                defs {
-                    mask(id: "mask1") {
-                        rect(x: 0, y: 0, width: 200, height: 200)
+                SVG.defs {
+                    SVG.mask(id: "mask1") {
+                        SVG.rect(x: 0, y: 0, width: 200, height: 200)
                             .fill(.named("white"))
-                        circle(cx: 100, cy: 100, r: 50)
+                        SVG.circle(cx: 100, cy: 100, r: 50)
                             .fill(.named("black"))
                     }
                 }
 
-                rect(x: 0, y: 0, width: 200, height: 200)
+                SVG.rect(x: 0, y: 0, width: 200, height: 200)
                     .fill(.named("red"))
                     .mask(id: "mask1")
             }
@@ -424,31 +424,31 @@ struct `SVG Snapshot Tests` {
                 height: 300,
                 viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 400, height: 300)
             ) {
-                defs {
-                    linearGradient(id: "bg-gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
-                        stop(offset: .percentage(0), stopColor: .hex("667eea"))
-                        stop(offset: .percentage(100), stopColor: .hex("764ba2"))
+                SVG.defs {
+                    SVG.linearGradient(id: "bg-gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
+                        SVG.stop(offset: .percentage(0), stopColor: .hex("667eea"))
+                        SVG.stop(offset: .percentage(100), stopColor: .hex("764ba2"))
                     }
 
-                    clipPath(id: "star-clip") {
-                        path(
+                    SVG.clipPath(id: "star-clip") {
+                        SVG.path(
                             d:
                                 "M50,5 L61,35 L95,35 L69,57 L80,91 L50,70 L20,91 L31,57 L5,35 L39,35 Z"
                         )
                     }
                 }
 
-                rect(x: 0, y: 0, width: 400, height: 300)
+                SVG.rect(x: 0, y: 0, width: 400, height: 300)
                     .fill(.server(id: "bg-gradient"))
 
-                g {
-                    rect(x: 0, y: 0, width: 100, height: 100)
+                SVG.g {
+                    SVG.rect(x: 0, y: 0, width: 100, height: 100)
                         .fill(.named("yellow"))
                 }
                 .clipPath(id: "star-clip")
                 .transform([.translate(x: 150, y: 100), .scale(x: 2, y: 2)])
 
-                text(x: 200, y: 250) {
+                SVG.text(x: 200, y: 250) {
                     "SVG Snapshot Testing"
                 }
                 .fontFamily(["Arial"])

@@ -8,13 +8,13 @@ struct `Gradient Tests` {
     @Test
     func `Linear gradient renders correctly`() {
         let svgElement = svg {
-            defs {
-                linearGradient(id: "grad1", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
-                    stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0), stopOpacity: 1)
-                    stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0), stopOpacity: 1)
+            SVG.defs {
+                SVG.linearGradient(id: "grad1", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
+                    SVG.stop(offset: .percentage(0), stopColor: .rgb(r: 255, g: 255, b: 0), stopOpacity: 1)
+                    SVG.stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0), stopOpacity: 1)
                 }
             }
-            ellipse(cx: 200, cy: 70, rx: 85, ry: 55)
+            SVG.ellipse(cx: 200, cy: 70, rx: 85, ry: 55)
                 .fill(.server(id: "grad1"))
         }
 
@@ -35,13 +35,13 @@ struct `Gradient Tests` {
     @Test
     func `Radial gradient renders correctly`() {
         let svgElement = svg {
-            defs {
-                radialGradient(id: "grad2", cx: .percentage(50), cy: .percentage(50), r: .percentage(50), fx: .percentage(50), fy: .percentage(50)) {
-                    stop(offset: .percentage(0), stopColor: .named("white"))
-                    stop(offset: .percentage(100), stopColor: .named("blue"))
+            SVG.defs {
+                SVG.radialGradient(id: "grad2", cx: .percentage(50), cy: .percentage(50), r: .percentage(50), fx: .percentage(50), fy: .percentage(50)) {
+                    SVG.stop(offset: .percentage(0), stopColor: .named("white"))
+                    SVG.stop(offset: .percentage(100), stopColor: .named("blue"))
                 }
             }
-            circle(cx: 100, cy: 100, r: 80)
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "grad2"))
         }
 
@@ -59,14 +59,14 @@ struct `Gradient Tests` {
 
     @Test
     func `Gradient with spread method renders correctly`() {
-        let svgElement = linearGradient(
+        let svgElement = SVG.linearGradient(
             id: "spread",
             x1: .percentage(30),
             x2: .percentage(70),
             spreadMethod: .reflect
         ) {
-            stop(offset: .percentage(0), stopColor: .named("red"))
-            stop(offset: .percentage(100), stopColor: .named("blue"))
+            SVG.stop(offset: .percentage(0), stopColor: .named("red"))
+            SVG.stop(offset: .percentage(100), stopColor: .named("blue"))
         }
 
         let rendered = String(svgElement)
@@ -75,12 +75,12 @@ struct `Gradient Tests` {
 
     @Test
     func `Gradient transform renders correctly`() {
-        let svgElement = linearGradient(
+        let svgElement = SVG.linearGradient(
             id: "transformed",
             gradientTransform: [.rotate(angle: 45)]
         ) {
-            stop(offset: .percentage(0), stopColor: .named("black"))
-            stop(offset: .percentage(100), stopColor: .named("white"))
+            SVG.stop(offset: .percentage(0), stopColor: .named("black"))
+            SVG.stop(offset: .percentage(100), stopColor: .named("white"))
         }
 
         let rendered = String(svgElement)

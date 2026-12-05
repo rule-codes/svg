@@ -2,8 +2,8 @@
     public import ISO_18004
     public import SVG
 
-    extension ISO.`18004`.Symbol {
-        /// The symbol drawn dark on a light plate, for a page whose own background may be dark.
+    extension SVG {
+        /// A QR code symbol drawn dark on a light plate, for a page whose own background may be dark.
         ///
         /// A reader finds a QR code by the contrast between its dark modules and the light quiet
         /// zone around them, so a symbol shown on a dark page must paint its light modules and quiet
@@ -19,12 +19,9 @@
                 self.symbol = symbol
             }
         }
-
-        /// The symbol on a light plate.
-        public var plate: Plate { Plate(self) }
     }
 
-    extension ISO.`18004`.Symbol.Plate: SVG.View {
+    extension SVG.Plate: SVG.View {
         public var body: some SVG.View {
             SVG.Document(
                 svg(
@@ -36,14 +33,22 @@
                     )
                 )
             ) {
-                rect(x: 0, y: 0, width: .quantized(Double(symbol.extent)), height: .quantized(Double(symbol.extent)))
+                SVG.rect(x: 0, y: 0, width: .quantized(Double(symbol.extent)), height: .quantized(Double(symbol.extent)))
                     .attribute("fill", "#fff")
-                path(d: symbol.d)
+                SVG.path(d: symbol.d)
                     .attribute("fill", "#000")
             }
             .attribute("shape-rendering", "crispEdges")
             .attribute("aria-hidden", "true")
             .attribute("focusable", "false")
         }
+    }
+
+    extension ISO.`18004`.Symbol {
+        /// The symbol on a light plate.
+        public var plate: SVG.Plate { SVG.Plate(self) }
+
+        @available(*, deprecated, renamed: "SVG.Plate")
+        public typealias Plate = SVG.Plate
     }
 #endif

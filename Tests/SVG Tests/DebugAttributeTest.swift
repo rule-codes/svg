@@ -7,7 +7,7 @@ struct `Debug Attributes` {
 
     @Test
     func `Attributes render`() {
-        let svgElement = circle(cx: 50, cy: 50, r: 40)
+        let svgElement = SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(3)

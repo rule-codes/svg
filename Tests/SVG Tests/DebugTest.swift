@@ -7,7 +7,7 @@ struct `Debug` {
 
     @Test
     func `Simple circle renders`() {
-        let svgElement = circle(cx: 50, cy: 50, r: 40)
+        let svgElement = SVG.circle(cx: 50, cy: 50, r: 40)
 
         let rendered = String(svgElement)
         #expect(!rendered.isEmpty)
@@ -16,7 +16,7 @@ struct `Debug` {
 
     @Test
     func `Circle with attributes renders`() {
-        let circleElement = circle(cx: 50, cy: 50, r: 40)
+        let circleElement = SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(2)
@@ -31,7 +31,7 @@ struct `Debug` {
     @Test
     func `Check SVG rendering for consistency`() {
         let svgElement = svg(width: 100, height: 100) {
-            circle(cx: 50, cy: 50, r: 40)
+            SVG.circle(cx: 50, cy: 50, r: 40)
                 .fill(.named("red"))
                 .stroke(.named("black"))
                 .strokeWidth(2)

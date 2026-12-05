@@ -11,17 +11,17 @@ struct `Linking and Styling Tests` {
         let site = try IETF.RFC.`3987`.IRI.Reference("https://rule.codes")
         let curve = try IETF.RFC.`3987`.IRI.Reference("#curve")
         let drawing = SVG.Document(svg(viewBox: .init(minX: 0, minY: 0, width: 200, height: 100))) {
-            style(".label { font: 12px sans-serif }")
-            defs {
-                path(d: "M10,80 Q100,0 190,80").id("curve")
+            SVG.style(".label { font: 12px sans-serif }")
+            SVG.defs {
+                SVG.path(d: "M10,80 Q100,0 190,80").id("curve")
             }
-            a(href: site) {
-                text {
-                    textPath(href: curve, startOffset: .percentage(50), content: "rule.codes")
+            SVG.a(href: site) {
+                SVG.text {
+                    SVG.textPath(href: curve, startOffset: .percentage(50), content: "rule.codes")
                 }
                 .attribute("class", "label")
             }
-            view(id: "left", viewBox: .init(minX: 0, minY: 0, width: 100, height: 100))
+            SVG.view(id: "left", viewBox: .init(minX: 0, minY: 0, width: 100, height: 100))
         }
 
         let rendered = String(drawing)
@@ -33,6 +33,6 @@ struct `Linking and Styling Tests` {
 
     @Test
     func `A script renders with its text escaped`() {
-        #expect(String(script("a < b")) == "<script>a &lt; b</script>")
+        #expect(String(SVG.script("a < b")) == "<script>a &lt; b</script>")
     }
 }

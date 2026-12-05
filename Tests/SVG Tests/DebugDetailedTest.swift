@@ -8,7 +8,7 @@ struct `Debug Detailed` {
     @Test
     func `Detailed attribute flow`() {
 
-        let circleElement = circle(cx: 50, cy: 50, r: 40)
+        let circleElement = SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("blue"))
             .stroke(.named("black"))
 
@@ -20,7 +20,7 @@ struct `Debug Detailed` {
         #expect(circleRendered.contains("cy=\"50"))
         #expect(circleRendered.contains("r=\"40"))
 
-        let chainedCircle = circle(cx: 50, cy: 50, r: 40)
+        let chainedCircle = SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("green"))
             .stroke(.named("red"))
             .strokeWidth(2)
