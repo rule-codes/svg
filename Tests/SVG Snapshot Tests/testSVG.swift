@@ -1,7 +1,7 @@
-public import SVG
+import SVG
 import W3C_SVG
 
-public func testSVG<C: SVG.View>(
+func testSVG<C: SVG.View>(
     width: W3C.SVG.`2`.Types.Length? = nil,
     height: W3C.SVG.`2`.Types.Length? = nil,
     viewBox: W3C.SVG.`2`.Types.View.Box? = nil,
