@@ -57,7 +57,7 @@ let package = Package(
                 .target(name: "SVG"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
                 .product(
-                    name: "Space Test Support",
+                    name: "Space",
                     package: "space"
                 ),
             ],

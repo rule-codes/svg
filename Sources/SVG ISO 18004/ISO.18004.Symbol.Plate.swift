@@ -31,12 +31,12 @@
                     viewBox: .init(
                         minX: 0,
                         minY: 0,
-                        width: .init(Double(symbol.extent)),
-                        height: .init(Double(symbol.extent))
+                        width: .quantized(Double(symbol.extent)),
+                        height: .quantized(Double(symbol.extent))
                     )
                 )
             ) {
-                rect(x: 0, y: 0, width: .init(Double(symbol.extent)), height: .init(Double(symbol.extent)))
+                rect(x: 0, y: 0, width: .quantized(Double(symbol.extent)), height: .quantized(Double(symbol.extent)))
                     .attribute("fill", "#fff")
                 path(d: symbol.d)
                     .attribute("fill", "#000")

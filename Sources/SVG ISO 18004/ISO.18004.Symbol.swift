@@ -14,8 +14,8 @@
                     viewBox: .init(
                         minX: 0,
                         minY: 0,
-                        width: .init(Double(extent)),
-                        height: .init(Double(extent))
+                        width: .quantized(Double(extent)),
+                        height: .quantized(Double(extent))
                     )
                 )
             ) {

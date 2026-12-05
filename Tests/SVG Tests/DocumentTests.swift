@@ -1,5 +1,5 @@
 import SVG
-import Space_Test_Support
+import Space
 import Testing
 
 @Suite

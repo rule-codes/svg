@@ -29,7 +29,7 @@ let package = Package(
                 .product(name: "SVG Rendering", package: "svg-render"),
                 .product(name: "Test", package: "test"),
                 .product(
-                    name: "Space Test Support",
+                    name: "Space",
                     package: "space"
                 ),
             ],

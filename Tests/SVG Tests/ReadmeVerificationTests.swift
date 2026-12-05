@@ -1,4 +1,4 @@
-import Space_Test_Support
+import Space
 import SVG
 import Testing
 

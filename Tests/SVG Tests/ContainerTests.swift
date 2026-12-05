@@ -1,5 +1,5 @@
 import RFC_3987
-import Space_Test_Support
+import Space
 import SVG
 import Testing
 
