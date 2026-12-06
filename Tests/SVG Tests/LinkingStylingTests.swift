@@ -1,6 +1,6 @@
 import IETF_RFC_3987
-import Space
 import SVG
+import Space
 import Testing
 
 @Suite
