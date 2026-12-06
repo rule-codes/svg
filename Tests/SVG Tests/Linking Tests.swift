@@ -4,7 +4,7 @@ import Space
 import Testing
 
 @Suite
-struct `Linking and Styling Tests` {
+struct `Linking Tests` {
 
     @Test
     func `A drawing with a style sheet, a link and text along a path`() throws {

@@ -3,7 +3,7 @@ import Testing
 import Tests_Inline_Snapshot
 
 @Suite
-struct `SVG Snapshot Tests` {
+struct `Snapshot Tests` {
 
     @Test
     func `Circle element snapshot`() {

@@ -4,7 +4,7 @@ import Space
 import Testing
 
 @Suite
-struct `Filter and Animation Tests` {
+struct `Effect Tests` {
 
     @Test
     func `An accessible chart with a drop shadow, a pulse and a fitted label`() throws {

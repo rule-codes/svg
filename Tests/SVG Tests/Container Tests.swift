@@ -4,7 +4,7 @@ import Space
 import Testing
 
 @Suite
-struct `Container Elements Tests` {
+struct `Container Tests` {
 
     @Test
     func `SVG root element renders correctly`() {

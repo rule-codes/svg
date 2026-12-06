@@ -3,7 +3,7 @@ import Space
 import Testing
 
 @Suite
-struct `Basic Shapes Tests` {
+struct `Shape Tests` {
 
     @Test
     func `Circle renders correctly`() {

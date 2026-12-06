@@ -35,20 +35,12 @@
             ) {
                 SVG.rect(x: 0, y: 0, width: .quantized(Double(symbol.extent)), height: .quantized(Double(symbol.extent)))
                     .attribute("fill", "#fff")
-                SVG.path(d: symbol.d)
+                SVG.path(d: SVG.Code(symbol).d)
                     .attribute("fill", "#000")
             }
             .attribute("shape-rendering", "crispEdges")
             .attribute("aria-hidden", "true")
             .attribute("focusable", "false")
         }
-    }
-
-    extension ISO.`18004`.Symbol {
-        /// The symbol on a light plate.
-        public var plate: SVG.Plate { SVG.Plate(self) }
-
-        @available(*, deprecated, renamed: "SVG.Plate")
-        public typealias Plate = SVG.Plate
     }
 #endif

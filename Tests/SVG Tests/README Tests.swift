@@ -3,7 +3,7 @@ import Space
 import Testing
 
 @Suite
-struct `README Verification` {
+struct `README Tests` {
 
     @Test
     func `Overview example`() {

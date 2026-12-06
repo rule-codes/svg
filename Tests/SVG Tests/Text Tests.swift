@@ -3,7 +3,7 @@ import Space
 import Testing
 
 @Suite
-struct `Text Elements Tests` {
+struct `Text Tests` {
 
     @Test
     func `Text element renders correctly`() {

@@ -56,13 +56,13 @@ let package = Package(
             name: "SVG Tests",
             dependencies: [
                 .target(name: "SVG"),
+                .product(name: "SVG Render", package: "svg-render"),
+                .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
-                .product(
-                    name: "Space",
-                    package: "space"
-                ),
+                .product(name: "Space", package: "space"),
+                .product(name: "Test", package: "test"),
+                .product(name: "Tests Inline Snapshot", package: "tests"),
             ],
-
             path: "Tests/SVG Tests"
         ),
         .testTarget(
@@ -75,17 +75,6 @@ let package = Package(
                 ),
             ],
             path: "Tests/SVG ISO 18004 Tests"
-        ),
-        .testTarget(
-            name: "SVG Snapshot Tests",
-            dependencies: [
-                .target(name: "SVG"),
-                .product(name: "SVG Render", package: "svg-render"),
-                .product(name: "W3C SVG", package: "w3c-svg"),
-                .product(name: "Test", package: "test"),
-                .product(name: "Tests Inline Snapshot", package: "tests"),
-            ],
-            path: "Tests/SVG Snapshot Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
