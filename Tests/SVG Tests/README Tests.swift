@@ -6,7 +6,8 @@ import Testing
 struct `README Tests` {
 
     @Test
-    func `Overview example`() {
+    func `Overview example`() throws {
+        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
         let logo = svg(width: 200, height: 200) {
             SVG.defs {
                 SVG.linearGradient(id: "gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
@@ -15,7 +16,7 @@ struct `README Tests` {
                 }
             }
 
-            SVG.circle(cx: 100, cy: 100, r: 80)
+            circle
                 .fill(.server(id: "gradient"))
                 .stroke(.hex("333"))
                 .strokeWidth(2)
@@ -58,9 +59,10 @@ struct `README Tests` {
     }
 
     @Test
-    func `Basic shapes example`() {
+    func `Basic shapes example`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         let basicShapes = svg(width: 200, height: 200) {
-            SVG.circle(cx: 50, cy: 50, r: 40)
+            circle
                 .fill(.named("red"))
                 .stroke(.named("black"))
                 .strokeWidth(2)
@@ -91,7 +93,8 @@ struct `README Tests` {
     }
 
     @Test
-    func `Gradients example`() {
+    func `Gradients example`() throws {
+        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
         let gradientExample = svg(width: 200, height: 200) {
             SVG.defs {
                 SVG.linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
@@ -100,7 +103,7 @@ struct `README Tests` {
                 }
             }
 
-            SVG.circle(cx: 100, cy: 100, r: 80)
+            circle
                 .fill(.server(id: "myGradient"))
         }
 
@@ -147,9 +150,10 @@ struct `README Tests` {
     }
 
     @Test
-    func `Testing example`() {
+    func `Testing example`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 45)
         let logo = svg(width: 100, height: 100) {
-            SVG.circle(cx: 50, cy: 50, r: 45)
+            circle
                 .fill(.named("blue"))
         }
 

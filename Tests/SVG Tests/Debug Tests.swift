@@ -5,8 +5,8 @@ import Testing
 @Suite
 struct `Debug Tests` {
     @Test
-    func `Simple circle renders`() {
-        let svgElement = SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Simple circle renders`() throws {
+        let svgElement = try SVG.circle(cx: 50, cy: 50, r: 40)
 
         let rendered = String(svgElement)
         #expect(!rendered.isEmpty)
@@ -14,8 +14,8 @@ struct `Debug Tests` {
     }
 
     @Test
-    func `Circle with attributes renders`() {
-        let circleElement = SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Circle with attributes renders`() throws {
+        let circleElement = try SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(2)
@@ -28,9 +28,10 @@ struct `Debug Tests` {
     }
 
     @Test
-    func `Check SVG rendering for consistency`() {
+    func `Check SVG rendering for consistency`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         let svgElement = svg(width: 100, height: 100) {
-            SVG.circle(cx: 50, cy: 50, r: 40)
+            circle
                 .fill(.named("red"))
                 .stroke(.named("black"))
                 .strokeWidth(2)
@@ -49,8 +50,8 @@ struct `Debug Tests` {
     }
 
     @Test
-    func `Attributes render`() {
-        let svgElement = SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Attributes render`() throws {
+        let svgElement = try SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(3)
@@ -61,9 +62,9 @@ struct `Debug Tests` {
     }
 
     @Test
-    func `Detailed attribute flow`() {
+    func `Detailed attribute flow`() throws {
 
-        let circleElement = SVG.circle(cx: 50, cy: 50, r: 40)
+        let circleElement = try SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("blue"))
             .stroke(.named("black"))
 
@@ -75,7 +76,7 @@ struct `Debug Tests` {
         #expect(circleRendered.contains("cy=\"50"))
         #expect(circleRendered.contains("r=\"40"))
 
-        let chainedCircle = SVG.circle(cx: 50, cy: 50, r: 40)
+        let chainedCircle = try SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("green"))
             .stroke(.named("red"))
             .strokeWidth(2)

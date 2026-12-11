@@ -6,10 +6,11 @@ import Tests_Inline_Snapshot
 struct `Snapshot Tests` {
 
     @Test
-    func `Circle element snapshot`() {
+    func `Circle element snapshot`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         snapshot(as: .svg) {
             testSVG(width: 100, height: 100) {
-                SVG.circle(cx: 50, cy: 50, r: 40)
+                circle
                     .fill(.named("red"))
                     .stroke(.named("black"))
                     .strokeWidth(2)
@@ -45,10 +46,11 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Ellipse element snapshot`() {
+    func `Ellipse element snapshot`() throws {
+        let ellipse = try SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
         snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
-                SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+                ellipse
                     .fill(.named("green"))
                     .strokeWidth(3)
                     .stroke(.named("purple"))
@@ -83,10 +85,11 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Polygon element snapshot`() {
+    func `Polygon element snapshot`() throws {
+        let polygon = try SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
-                SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
+                polygon
                     .fill(.named("lime"))
                     .stroke(.named("purple"))
                     .strokeWidth(1)
@@ -139,11 +142,12 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Group element snapshot`() {
+    func `Group element snapshot`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 30)
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.g {
-                    SVG.circle(cx: 50, cy: 50, r: 30)
+                    circle
                         .fill(.named("red"))
                         .opacity(0.5)
                     SVG.rect(x: 100, y: 100, width: 80, height: 60)
@@ -166,12 +170,13 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Nested groups snapshot`() {
+    func `Nested groups snapshot`() throws {
+        let circle = try SVG.circle(cx: 0, cy: 0, r: 20)
         snapshot(as: .svg) {
             testSVG(width: 300, height: 200) {
                 SVG.g {
                     SVG.g {
-                        SVG.circle(cx: 0, cy: 0, r: 20)
+                        circle
                             .fill(.named("blue"))
                         SVG.rect(x: 30, y: -10, width: 40, height: 20)
                             .fill(.named("blue"))
@@ -298,7 +303,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Radial gradient snapshot`() {
+    func `Radial gradient snapshot`() throws {
+        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
@@ -313,7 +319,7 @@ struct `Snapshot Tests` {
                     }
                 }
 
-                SVG.circle(cx: 100, cy: 100, r: 80)
+                circle
                     .fill(.server(id: "grad2"))
             }
         } matches: {
@@ -353,12 +359,13 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `ClipPath snapshot`() {
+    func `ClipPath snapshot`() throws {
+        let circle = try SVG.circle(cx: 100, cy: 100, r: 50)
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
                     SVG.clipPath(id: "clip1") {
-                        SVG.circle(cx: 100, cy: 100, r: 50)
+                        circle
                     }
                 }
 
@@ -383,14 +390,15 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Mask snapshot`() {
+    func `Mask snapshot`() throws {
+        let circle = try SVG.circle(cx: 100, cy: 100, r: 50)
         snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
                     SVG.mask(id: "mask1") {
                         SVG.rect(x: 0, y: 0, width: 200, height: 200)
                             .fill(.named("white"))
-                        SVG.circle(cx: 100, cy: 100, r: 50)
+                        circle
                             .fill(.named("black"))
                     }
                 }

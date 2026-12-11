@@ -7,9 +7,10 @@ import Testing
 struct `Container Tests` {
 
     @Test
-    func `SVG root element renders correctly`() {
+    func `SVG root element renders correctly`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         let svgElement = svg(width: 200, height: 100) {
-            SVG.circle(cx: 50, cy: 50, r: 40)
+            circle
                 .fill(.named("red"))
         }
 
@@ -33,9 +34,10 @@ struct `Container Tests` {
     }
 
     @Test
-    func `Group with nested content renders correctly`() {
+    func `Group with nested content renders correctly`() throws {
+        let circle = try SVG.circle(cx: 0, cy: 0, r: 25)
         let svgElement = SVG.g {
-            SVG.circle(cx: 0, cy: 0, r: 25)
+            circle
                 .fill(.named("blue"))
             SVG.rect(x: -10, y: -10, width: 20, height: 20)
                 .fill(.named("white"))
@@ -60,7 +62,8 @@ struct `Container Tests` {
     }
 
     @Test
-    func `Defs element renders correctly`() {
+    func `Defs element renders correctly`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         let svgElement = svg {
             SVG.defs {
                 SVG.linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
@@ -68,7 +71,7 @@ struct `Container Tests` {
                     SVG.stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0))
                 }
             }
-            SVG.circle(cx: 50, cy: 50, r: 40)
+            circle
                 .fill(.server(id: "myGradient"))
         }
 
@@ -83,6 +86,7 @@ struct `Container Tests` {
 
     @Test
     func `Symbol and use elements render correctly`() throws {
+        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
         let reference = try IETF.RFC.`3987`.IRI.Reference("#mySymbol")
         let svgElement = svg {
             SVG.defs {
@@ -90,7 +94,7 @@ struct `Container Tests` {
                     id: "mySymbol",
                     viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 100, height: 100)
                 ) {
-                    SVG.circle(cx: 50, cy: 50, r: 40)
+                    circle
                         .fill(.named("green"))
                 }
             }

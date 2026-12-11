@@ -6,8 +6,8 @@ import Testing
 struct `Shape Tests` {
 
     @Test
-    func `Circle renders correctly`() {
-        let svg = SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Circle renders correctly`() throws {
+        let svg = try SVG.circle(cx: 50, cy: 50, r: 40)
             .fill(.named("red"))
             .stroke(.named("black"))
             .strokeWidth(3)
@@ -43,8 +43,8 @@ struct `Shape Tests` {
     }
 
     @Test
-    func `Ellipse renders correctly`() {
-        let svg = SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+    func `Ellipse renders correctly`() throws {
+        let svg = try SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
             .fill(.named("green"))
 
         let rendered = String(svg)
@@ -75,8 +75,8 @@ struct `Shape Tests` {
     }
 
     @Test
-    func `Polygon renders correctly`() {
-        let svg = SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
+    func `Polygon renders correctly`() throws {
+        let svg = try SVG.polygon(coordinates: [(100, 10), (40, 198), (190, 78), (10, 78), (160, 198)])
             .fill(.named("lime"))
             .stroke(.named("purple"))
             .strokeWidth(1)
