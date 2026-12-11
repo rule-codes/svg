@@ -3,16 +3,7 @@
     public import SVG
 
     extension SVG {
-        /// A QR code symbol drawn dark on a light plate, for a page whose own background may be dark.
-        ///
-        /// A reader finds a QR code by the contrast between its dark modules and the light quiet
-        /// zone around them, so a symbol shown on a dark page must paint its light modules and quiet
-        /// zone too. The plate is a white rectangle over the whole `viewBox`, under the black path.
-        ///
-        /// The drawing is decoration: it is `aria-hidden` and not focusable, so the element that
-        /// holds it gives the label.
         public struct Plate: Sendable, Hashable {
-            /// The symbol to draw.
             public let symbol: ISO.`18004`.Symbol
 
             public init(_ symbol: ISO.`18004`.Symbol) {

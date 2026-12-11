@@ -1,7 +1,6 @@
 import SVG_Render
 import W3C_SVG
 
-/// The namespace of SVG drawings: the elements of SVG 2 and the vocabulary that renders them.
 public enum SVG {}
 
 extension SVG {

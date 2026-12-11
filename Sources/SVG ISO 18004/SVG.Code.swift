@@ -3,13 +3,7 @@
     public import SVG
 
     extension SVG {
-        /// A QR code symbol as a standalone SVG document.
-        ///
-        /// One `path` holds every dark module, and the `viewBox` is in module units:
-        /// the symbol's size plus the quiet zone on each side, so the drawing
-        /// scales to any size without blur. Light modules and the quiet zone are not painted.
         public struct Code: Sendable, Hashable {
-            /// The symbol to draw.
             public let symbol: ISO.`18004`.Symbol
 
             public init(_ symbol: ISO.`18004`.Symbol) {
@@ -37,9 +31,6 @@
     }
 
     extension SVG.Code {
-        /// The path data of the dark modules, in module units, offset by the quiet zone.
-        ///
-        /// Each horizontal run of dark modules is one closed unit-high rectangle.
         var d: String {
             var result = ""
             let quiet = ISO.`18004`.Symbol.quiet

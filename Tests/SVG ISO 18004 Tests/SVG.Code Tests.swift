@@ -17,7 +17,6 @@
                 )
             }
 
-            /// The runs of the one path, as (x, y, length) in module units.
             static func runs(_ rendered: String) throws -> [(x: Int, y: Int, length: Int)] {
                 let start = try #require(rendered.ranges(of: " d=\"").first).upperBound
                 let end = try #require(rendered[start...].firstIndex(of: "\""))
@@ -39,8 +38,6 @@
                 #expect(rendered.contains("shape-rendering=\"crispEdges\""))
                 #expect(!rendered.contains("width=\""))
                 #expect(rendered.hasSuffix("</svg>"))
-                // The top-left finder pattern: seven dark modules on the first row of the symbol,
-                // which starts after the quiet zone.
                 #expect(rendered.contains(" d=\"M4 4h7v1h-7z"))
             }
 
