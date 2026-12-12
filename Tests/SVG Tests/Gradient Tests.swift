@@ -6,8 +6,7 @@ import Testing
 struct `Gradient Tests` {
 
     @Test
-    func `Linear gradient renders correctly`() throws {
-        let ellipse = try SVG.ellipse(cx: 200, cy: 70, rx: 85, ry: 55)
+    func `Linear gradient renders correctly`() {
         let svgElement = svg {
             SVG.defs {
                 SVG.linearGradient(id: "grad1", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
@@ -15,7 +14,7 @@ struct `Gradient Tests` {
                     SVG.stop(offset: .percentage(100), stopColor: .rgb(r: 255, g: 0, b: 0), stopOpacity: 1)
                 }
             }
-            ellipse
+            SVG.ellipse(cx: 200, cy: 70, rx: 85, ry: 55)
                 .fill(.server(id: "grad1"))
         }
 
@@ -34,8 +33,7 @@ struct `Gradient Tests` {
     }
 
     @Test
-    func `Radial gradient renders correctly`() throws {
-        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
+    func `Radial gradient renders correctly`() {
         let svgElement = svg {
             SVG.defs {
                 SVG.radialGradient(id: "grad2", cx: .percentage(50), cy: .percentage(50), r: .percentage(50), fx: .percentage(50), fy: .percentage(50)) {
@@ -43,7 +41,7 @@ struct `Gradient Tests` {
                     SVG.stop(offset: .percentage(100), stopColor: .named("blue"))
                 }
             }
-            circle
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "grad2"))
         }
 

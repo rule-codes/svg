@@ -6,8 +6,7 @@ import Testing
 struct `README Tests` {
 
     @Test
-    func `Overview example`() throws {
-        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
+    func `Overview example`() {
         let logo = svg(width: 200, height: 200) {
             SVG.defs {
                 SVG.linearGradient(id: "gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {
@@ -16,7 +15,7 @@ struct `README Tests` {
                 }
             }
 
-            circle
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "gradient"))
                 .stroke(.hex("333"))
                 .strokeWidth(2)
@@ -36,6 +35,34 @@ struct `README Tests` {
         #expect(svgString.contains("gradient"))
         #expect(svgString.contains("circle"))
         #expect(svgString.contains("text"))
+    }
+
+    @Test
+    func `Literal shapes build inside the drawing without try`() {
+        let drawing = svg(width: 20, height: 20) {
+            SVG.circle(cx: 9, cy: 8, r: 3.5)
+            SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+            SVG.polygon((0, 0), (10, 0), (5, 8))
+        }
+
+        let output = String(drawing)
+        #expect(output.contains(#"r="3.5""#))
+        #expect(output.contains(#"rx="80""#))
+        #expect(output.contains(#"points="0,0 10,0 5,8""#))
+    }
+
+    @Test
+    func `Shapes from values read from outside throw when invalid`() throws {
+        let radius: W3C.SVG.`2`.SVGGeometry.Radius = 3.5
+        let circle = try SVG.circle(cx: 9, cy: 8, r: radius)
+        #expect(String(svg { circle }).contains(#"r="3.5""#))
+        let negative: W3C.SVG.`2`.SVGGeometry.Radius = -1
+        #expect(throws: Magnitude<Double>.Error.negative) {
+            try SVG.circle(cx: 9, cy: 8, r: negative)
+        }
+        #expect(throws: SVG.polygon.Error.self) {
+            try SVG.polygon(coordinates: [(0, 0), (10, 0)])
+        }
     }
 
     @Test
@@ -59,10 +86,9 @@ struct `README Tests` {
     }
 
     @Test
-    func `Basic shapes example`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Basic shapes example`() {
         let basicShapes = svg(width: 200, height: 200) {
-            circle
+            SVG.circle(cx: 50, cy: 50, r: 40)
                 .fill(.named("red"))
                 .stroke(.named("black"))
                 .strokeWidth(2)
@@ -93,8 +119,7 @@ struct `README Tests` {
     }
 
     @Test
-    func `Gradients example`() throws {
-        let circle = try SVG.circle(cx: 100, cy: 100, r: 80)
+    func `Gradients example`() {
         let gradientExample = svg(width: 200, height: 200) {
             SVG.defs {
                 SVG.linearGradient(id: "myGradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(0)) {
@@ -103,7 +128,7 @@ struct `README Tests` {
                 }
             }
 
-            circle
+            SVG.circle(cx: 100, cy: 100, r: 80)
                 .fill(.server(id: "myGradient"))
         }
 
@@ -150,10 +175,9 @@ struct `README Tests` {
     }
 
     @Test
-    func `Testing example`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 45)
+    func `Testing example`() {
         let logo = svg(width: 100, height: 100) {
-            circle
+            SVG.circle(cx: 50, cy: 50, r: 45)
                 .fill(.named("blue"))
         }
 

@@ -6,10 +6,9 @@ import Testing
 struct `Document Tests` {
 
     @Test
-    func `SVG element renders with dimensions`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
+    func `SVG element renders with dimensions`() {
         let svgElement = svg(width: 100, height: 100) {
-            circle
+            SVG.circle(cx: 50, cy: 50, r: 40)
         }
 
         let rendered = String(svgElement)
@@ -33,11 +32,10 @@ struct `Document Tests` {
     }
 
     @Test
-    func `Pretty printing works correctly`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Pretty printing works correctly`() {
         let svgElement = svg {
             SVG.g {
-                circle
+                SVG.circle(cx: 50, cy: 50, r: 40)
                 SVG.rect(x: 10, y: 10, width: 30, height: 30)
             }
         }
@@ -48,10 +46,9 @@ struct `Document Tests` {
     }
 
     @Test
-    func `Compact rendering works correctly`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
+    func `Compact rendering works correctly`() {
         let svgElement = svg {
-            circle
+            SVG.circle(cx: 50, cy: 50, r: 40)
         }
 
         let rendered = String(svgElement)
@@ -59,11 +56,10 @@ struct `Document Tests` {
     }
 
     @Test
-    func `SVG document declares the SVG namespace on its outermost element`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 40)
+    func `SVG document declares the SVG namespace on its outermost element`() {
         let document = SVG.Document(svg(width: 100, height: 100)) {
             SVG.g {
-                circle
+                SVG.circle(cx: 50, cy: 50, r: 40)
             }
         }
 

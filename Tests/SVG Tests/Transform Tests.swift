@@ -74,10 +74,9 @@ struct `Transform Tests` {
     }
 
     @Test
-    func `Transform on group renders correctly`() throws {
-        let circle = try SVG.circle(cx: 0, cy: 0, r: 25)
+    func `Transform on group renders correctly`() {
         let svgElement = SVG.g {
-            circle
+            SVG.circle(cx: 0, cy: 0, r: 25)
             SVG.rect(x: -10, y: -10, width: 20, height: 20)
         }
         .transform([.scale(x: 1.5)])

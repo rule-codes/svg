@@ -8,7 +8,6 @@ struct `Effect Tests` {
 
     @Test
     func `An accessible chart with a drop shadow, a pulse and a fitted label`() throws {
-        let circle = try SVG.circle(cx: 50, cy: 50, r: 10)
         let drawing = SVG.Document(svg(viewBox: .init(minX: 0, minY: 0, width: 100, height: 100), preserveAspectRatio: .xMidYMidMeet)) {
             SVG.defs {
                 SVG.filter(id: "shadow") {
@@ -20,7 +19,7 @@ struct `Effect Tests` {
                     }
                 }
             }
-            circle {
+            SVG.circle(cx: 50, cy: 50, r: 10) {
                 SVG.animate(attributeName: "r", dur: .seconds(2), repeatCount: .indefinite, values: "10;12;10")
             }
             .filter(id: "shadow")
