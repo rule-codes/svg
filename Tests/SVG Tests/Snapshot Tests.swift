@@ -6,8 +6,8 @@ import Tests_Inline_Snapshot
 struct `Snapshot Tests` {
 
     @Test
-    func `Circle element snapshot`() {
-        snapshot(as: .svg) {
+    func `Circle element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 100, height: 100) {
                 SVG.circle(cx: 50, cy: 50, r: 40)
                     .fill(.named("red"))
@@ -25,8 +25,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Rectangle element snapshot`() {
-        snapshot(as: .svg) {
+    func `Rectangle element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 120, height: 80) {
                 SVG.rect(x: 10, y: 10, width: 100, height: 60)
                     .rx(5)
@@ -45,8 +45,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Ellipse element snapshot`() {
-        snapshot(as: .svg) {
+    func `Ellipse element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
                 SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
                     .fill(.named("green"))
@@ -64,8 +64,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Line element snapshot`() {
-        snapshot(as: .svg) {
+    func `Line element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.line(x1: 10, y1: 10, x2: 190, y2: 190)
                     .stroke(.named("red"))
@@ -83,8 +83,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Polygon element snapshot`() {
-        snapshot(as: .svg) {
+    func `Polygon element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.polygon((100, 10), (40, 198), (190, 78), (10, 78), (160, 198))
                     .fill(.named("lime"))
@@ -102,8 +102,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Polyline element snapshot`() {
-        snapshot(as: .svg) {
+    func `Polyline element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.polyline(points: "20,20 40,25 60,40 80,120 120,140 200,180")
                     .fill(.none)
@@ -121,8 +121,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Path element snapshot`() {
-        snapshot(as: .svg) {
+    func `Path element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.path(d: "M 10 10 L 90 10 L 50 80 Z")
                     .fill(.named("orange"))
@@ -139,8 +139,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Group element snapshot`() {
-        snapshot(as: .svg) {
+    func `Group element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.g {
                     SVG.circle(cx: 50, cy: 50, r: 30)
@@ -166,8 +166,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Nested groups snapshot`() {
-        snapshot(as: .svg) {
+    func `Nested groups snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 300, height: 200) {
                 SVG.g {
                     SVG.g {
@@ -206,8 +206,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Text element snapshot`() {
-        snapshot(as: .svg) {
+    func `Text element snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
                 SVG.text(x: 10, y: 30) {
                     "Hello, SVG!"
@@ -227,8 +227,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Text with tspan snapshot`() {
-        snapshot(as: .svg) {
+    func `Text with tspan snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
                 SVG.text(x: 10, y: 30) {
                     SVG.tspan { "First line" }
@@ -260,8 +260,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Linear gradient snapshot`() {
-        snapshot(as: .svg) {
+    func `Linear gradient snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
                 SVG.defs {
                     SVG.linearGradient(
@@ -298,8 +298,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Radial gradient snapshot`() {
-        snapshot(as: .svg) {
+    func `Radial gradient snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
                     SVG.radialGradient(
@@ -335,8 +335,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Transform combinations snapshot`() {
-        snapshot(as: .svg) {
+    func `Transform combinations snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 300, height: 300) {
                 SVG.rect(x: 50, y: 50, width: 100, height: 100)
                     .fill(.named("red"))
@@ -353,8 +353,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `ClipPath snapshot`() {
-        snapshot(as: .svg) {
+    func `ClipPath snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
                     SVG.clipPath(id: "clip1") {
@@ -383,8 +383,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Mask snapshot`() {
-        snapshot(as: .svg) {
+    func `Mask snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
                 SVG.defs {
                     SVG.mask(id: "mask1") {
@@ -418,8 +418,8 @@ struct `Snapshot Tests` {
     }
 
     @Test
-    func `Complex SVG composition snapshot`() {
-        snapshot(as: .svg) {
+    func `Complex SVG composition snapshot`() async {
+        await snapshot(as: .svg) {
             testSVG(
                 width: 400,
                 height: 300,

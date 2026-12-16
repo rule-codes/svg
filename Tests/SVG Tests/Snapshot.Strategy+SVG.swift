@@ -1,8 +1,8 @@
 import SVG
 import SVG_Render
-import Test
+import Snapshot
 
-extension Test::Test.Snapshot.Strategy where Value: SVG.View, Format == String {
+extension Snapshot.Strategy where Input: SVG.View, Output == String {
     static var svg: Self {
         .svg()
     }
@@ -10,7 +10,7 @@ extension Test::Test.Snapshot.Strategy where Value: SVG.View, Format == String {
     static func svg(
         configuration: SVG.Context.Configuration = .pretty
     ) -> Self {
-        Test::Test.Snapshot.Strategy<String, String>.lines.pullback { value in
+        Snapshot.Strategy<String, String>.lines.pullback { (value: Input) in
             String(value, configuration: configuration)
         }
     }
