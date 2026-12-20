@@ -1,6 +1,6 @@
 import SVG
+import Test_Inline_Snapshot
 import Testing
-import Tests_Inline_Snapshot
 
 @Suite
 struct `Snapshot Tests` {
