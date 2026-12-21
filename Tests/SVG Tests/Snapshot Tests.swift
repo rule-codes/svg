@@ -5,7 +5,7 @@ import Testing
 @Suite
 struct `Snapshot Tests` {
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Circle element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 100, height: 100) {
@@ -24,7 +24,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Rectangle element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 120, height: 80) {
@@ -44,7 +44,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Ellipse element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
@@ -63,7 +63,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Line element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -82,7 +82,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Polygon element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -101,7 +101,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Polyline element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -120,7 +120,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Path element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -138,7 +138,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Group element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -165,7 +165,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Nested groups snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 300, height: 200) {
@@ -205,7 +205,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Text element snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
@@ -226,7 +226,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Text with tspan snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 300, height: 100) {
@@ -259,7 +259,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Linear gradient snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 100) {
@@ -297,7 +297,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Radial gradient snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -334,7 +334,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Transform combinations snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 300, height: 300) {
@@ -352,7 +352,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `ClipPath snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -382,7 +382,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Mask snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(width: 200, height: 200) {
@@ -417,7 +417,7 @@ struct `Snapshot Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Complex SVG composition snapshot`() async {
         await snapshot(as: .svg) {
             testSVG(
