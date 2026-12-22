@@ -7,7 +7,7 @@
         @Test
         func `A document around its root`() {
             let root = svg(width: 100, height: 100)
-            Self.record("SVG.Document.init(_:_:)", expected: 0) { Benchmark.consume(SVG.Document(root)) }
+            Self.record("SVG.Document.init(_:_:)", expected: 0) { Benchmark.consume(SVG.Document(root) {}) }
         }
 
         @Test
@@ -17,7 +17,7 @@
 
         @Test
         func `The body of a document`() {
-            let document = SVG.Document(svg(width: 100, height: 100))
+            let document = SVG.Document(svg(width: 100, height: 100)) {}
             Self.record("SVG.Document.body", expected: 47) { Benchmark.consume(document.body) }
         }
     }

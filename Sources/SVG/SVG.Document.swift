@@ -9,7 +9,7 @@ extension SVG {
 
         public init(
             _ root: W3C.SVG.`2`.Document.SVG,
-            @SVG.Builder _ content: () -> Content = { SVG.Empty() }
+            @SVG.Builder _ content: () -> Content
         ) {
             self.root = root
             self.content = content()
