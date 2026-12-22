@@ -1,11 +1,115 @@
 # svg
 
-Use this package when you want to write SVG images in Swift and render them to text. Start from `svg` for `W3C.SVG.`2`.Document.SVG` and from the element names under `SVG`, such as `SVG.circle` for `W3C.SVG.`2`.Shapes.Circle` and `SVG.feGaussianBlur` for `W3C.SVG.`2`.Filters.GaussianBlur`, and render by passing the element to `String`: `String(svg(width: 100, height: 100) { SVG.circle(cx: 50, cy: 50, r: 40) })`. A literal shape, such as `SVG.circle(cx: 9, cy: 8, r: 3.5)`, `SVG.ellipse(cx: 100, cy: 50, rx: 80, ry: 40)` or `SVG.polygon((0, 0), (10, 0), (5, 8))`, builds inside the drawing with no `try`. For a value read from outside, the throwing form checks it: with `radius` read as a `W3C.SVG.`2`.SVGGeometry.Radius`, `try SVG.circle(cx: 9, cy: 8, r: radius)` throws when it is negative, and `try SVG.polygon(coordinates: points)` throws for fewer than three vertices. If you only need the SVG types without rendering, use svg. If you only need the renderer, use svg-render. To put SVG inside an HTML page, use the InlineSVG view from html. To draw a QR code symbol from iso-18004, enable the `ISO_18004` trait and import `SVG_ISO_18004`: `symbol.drawing` is then an `SVG.Code` view, and `String(symbol.drawing)` gives a standalone SVG document; `symbol.plate` draws it on a light plate.
+Use this package when you want to write SVG images in Swift and render them to text.
 
-## Laws
+Class: composition.
 
-- Rendering to a `String` gives a single line by default. The `pretty` configuration puts each element on its own line, indented by two spaces.
-- Attributes are written in the reverse of the order they were given: the last modifier applied comes first, and the element's own arguments come last, also reversed.
-- The root `svg` element is written without an xmlns attribute, so a standalone SVG file needs the namespace added.
-- A QR code symbol renders as one `path` of its dark modules, one closed rectangle per horizontal run. Light modules and the quiet zone are not painted, so the drawing needs a light background behind it.
-- A QR code symbol's `viewBox` is in module units and starts at zero. Its side is the symbol's `extent`: its `size` plus the quiet zone of four modules on each side. The document sets no width or height, so the drawing takes the size its container gives it, without blur.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/svg", branch: "main")`
+- `.product(name: "SVG", package: "svg")`
+- `.product(name: "SVG ISO 18004", package: "svg")`
+
+## Products
+
+- `SVG` (library)
+- `SVG ISO 18004` (library)
+
+## Traits
+
+- `ISO_18004`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### SVG
+
+- `SVG` (enum)
+- `SVG.Builder` (typealias)
+- `SVG.Context` (typealias)
+- `SVG.Document` (struct)
+- `SVG.Element` (typealias)
+- `SVG.Empty` (typealias)
+- `SVG.Erased` (typealias)
+- `SVG.Focus` (typealias)
+- `SVG.Group` (typealias)
+- `SVG.Raw` (typealias)
+- `SVG.Text` (typealias)
+- `SVG.View` (typealias)
+- `SVG.a` (typealias)
+- `SVG.animate` (typealias)
+- `SVG.animateMotion` (typealias)
+- `SVG.animateTransform` (typealias)
+- `SVG.circle` (typealias)
+- `SVG.clipPath` (typealias)
+- `SVG.defs` (typealias)
+- `SVG.desc` (typealias)
+- `SVG.ellipse` (typealias)
+- `SVG.feBlend` (typealias)
+- `SVG.feColorMatrix` (typealias)
+- `SVG.feComponentTransfer` (typealias)
+- `SVG.feComposite` (typealias)
+- `SVG.feConvolveMatrix` (typealias)
+- `SVG.feDiffuseLighting` (typealias)
+- `SVG.feDisplacementMap` (typealias)
+- `SVG.feDistantLight` (typealias)
+- `SVG.feDropShadow` (typealias)
+- `SVG.feFlood` (typealias)
+- `SVG.feFuncA` (typealias)
+- `SVG.feFuncB` (typealias)
+- `SVG.feFuncG` (typealias)
+- `SVG.feFuncR` (typealias)
+- `SVG.feGaussianBlur` (typealias)
+- `SVG.feImage` (typealias)
+- `SVG.feMerge` (typealias)
+- `SVG.feMergeNode` (typealias)
+- `SVG.feMorphology` (typealias)
+- `SVG.feOffset` (typealias)
+- `SVG.fePointLight` (typealias)
+- `SVG.feSpecularLighting` (typealias)
+- `SVG.feSpotLight` (typealias)
+- `SVG.feTile` (typealias)
+- `SVG.feTurbulence` (typealias)
+- `SVG.filter` (typealias)
+- `SVG.foreignObject` (typealias)
+- `SVG.g` (typealias)
+- `SVG.image` (typealias)
+- `SVG.line` (typealias)
+- `SVG.linearGradient` (typealias)
+- `SVG.marker` (typealias)
+- `SVG.mask` (typealias)
+- `SVG.metadata` (typealias)
+- `SVG.mpath` (typealias)
+- `SVG.path` (typealias)
+- `SVG.pattern` (typealias)
+- `SVG.polygon` (typealias)
+- `SVG.polyline` (typealias)
+- `SVG.radialGradient` (typealias)
+- `SVG.rect` (typealias)
+- `SVG.script` (typealias)
+- `SVG.set` (typealias)
+- `SVG.stop` (typealias)
+- `SVG.style` (typealias)
+- `SVG.switch` (typealias)
+- `SVG.symbol` (typealias)
+- `SVG.text` (typealias)
+- `SVG.textPath` (typealias)
+- `SVG.title` (typealias)
+- `SVG.tspan` (typealias)
+- `SVG.use` (typealias)
+- `SVG.view` (typealias)
+- `svg` (typealias)
+
+### SVG_ISO_18004
+
+- `SVG.Code` (struct)
+- `SVG.Plate` (struct)
