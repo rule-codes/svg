@@ -62,7 +62,7 @@ let package = Package(
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Test", package: "test"),
-                .product(name: "Test Inline Snapshot", package: "test-runner"),
+                .product(name: "Test Runner Inline Snapshot", package: "test-runner"),
             ],
             path: "Tests/SVG Tests"
         ),

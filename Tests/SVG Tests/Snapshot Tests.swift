@@ -1,5 +1,5 @@
 import SVG
-import Test_Inline_Snapshot
+import Test_Runner_Inline_Snapshot
 import Testing
 
 @Suite
