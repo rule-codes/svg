@@ -69,7 +69,8 @@ let package = Package(
                 .target(name: "SVG ISO 18004"),
                 .product(
                     name: "ISO 18004",
-                    package: "iso-18004"
+                    package: "iso-18004",
+                    condition: .when(traits: ["ISO_18004"])
                 ),
             ],
             path: "Tests/SVG ISO 18004 Tests"
