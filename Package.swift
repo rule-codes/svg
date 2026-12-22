@@ -26,7 +26,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
-        .package(url: "https://github.com/rule-codes/test", branch: "main"),
         .package(url: "https://github.com/rule-codes/test-runner", branch: "main", traits: ["SwiftSyntax"]),
         .package(
             url: "https://github.com/rule-codes/space",
@@ -45,7 +44,6 @@ let package = Package(
             name: "SVG ISO 18004",
             dependencies: [
                 .target(name: "SVG"),
-                .product(name: "SVG Render", package: "svg-render", condition: .when(traits: ["ISO_18004"])),
                 .product(
                     name: "ISO 18004",
                     package: "iso-18004",
@@ -61,7 +59,6 @@ let package = Package(
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Space", package: "space"),
-                .product(name: "Test", package: "test"),
                 .product(name: "Test Runner Inline Snapshot", package: "test-runner"),
             ],
             path: "Tests/SVG Tests"
