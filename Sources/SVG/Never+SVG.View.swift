@@ -1,0 +1,1 @@
+extension Never: SVG.View {}

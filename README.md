@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/svg", branch: "main")`
 - `.product(name: "SVG", package: "svg")`
-- `.product(name: "SVG ISO 18004", package: "svg")`
+- `.product(name: "SVG ISO 18004", package: "svg")`, which needs `traits: ["ISO_18004"]` on the `.package` line
 
 ## Products
 

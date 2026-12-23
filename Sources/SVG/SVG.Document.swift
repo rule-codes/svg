@@ -1,6 +1,3 @@
-public import SVG_Render
-public import W3C_SVG
-
 extension SVG {
     @frozen public struct Document<Content: SVG.View>: SVG.View {
         public let root: W3C.SVG.`2`.Document.SVG

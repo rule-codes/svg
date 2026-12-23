@@ -22,22 +22,41 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/svg-render", branch: "main"),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/w3c-svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
-        .package(url: "https://github.com/rule-codes/test-runner", branch: "main", traits: ["SwiftSyntax"]),
-        .package(
-            url: "https://github.com/rule-codes/space",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Number", "Conversions", "Tagged"]),
+        .package(url: "https://github.com/rule-codes/space", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
+        .package(url: "https://github.com/rule-codes/dictionary", branch: "main"),
+        .package(url: "https://github.com/rule-codes/hash-table", branch: "main"),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Sharing"]),
+        .package(url: "https://github.com/rule-codes/memory", branch: "main"),
+        .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
     ],
     targets: [
         .target(
             name: "SVG",
             dependencies: [
-                .product(name: "SVG Render", package: "svg-render"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Renderer", package: "renderer"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "Formatter", package: "formatter"),
+                .product(name: "Space", package: "space"),
+                .product(name: "Dictionary", package: "dictionary"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
+                .product(name: "Buffer Sharing", package: "buffer"),
+                .product(name: "Hash Table Indexed", package: "hash-table"),
+                .product(name: "Hash Table", package: "hash-table"),
+                .product(name: "Buffer Linear", package: "buffer"),
+                .product(name: "Buffer", package: "buffer"),
+                .product(name: "Memory", package: "memory"),
+                .product(name: "Storage", package: "storage"),
             ]
         ),
         .target(
@@ -55,11 +74,13 @@ let package = Package(
             name: "SVG Tests",
             dependencies: [
                 .target(name: "SVG"),
-                .product(name: "SVG Render", package: "svg-render"),
                 .product(name: "W3C SVG", package: "w3c-svg"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Space", package: "space"),
-                .product(name: "Test Runner Inline Snapshot", package: "test-runner"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Renderer", package: "renderer"),
+                .product(name: "Renderer Document", package: "renderer"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
             ],
             path: "Tests/SVG Tests"
         ),

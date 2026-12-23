@@ -1,30 +1,10 @@
-import SVG_Render
-import W3C_SVG
+public import Renderer_Document
+public import W3C_SVG
 
 public enum SVG {}
 
 extension SVG {
-    public typealias View = SVG_Render::SVG_Render.View
-
     public typealias Builder = Renderer.Document.Builder
-
-    public typealias Context = SVG_Render::SVG_Render.Context
-
-    public typealias Focus = SVG_Render::SVG_Render.Focus
-
-    public typealias Element<Content: SVG_Render::SVG_Render.View> = SVG_Render::SVG_Render.Element<Content>
-
-    public typealias Empty = SVG_Render::SVG_Render.Empty
-
-    public typealias Erased = SVG_Render::SVG_Render.Erased
-
-    public typealias Group<Content: SVG_Render::SVG_Render.View> = SVG_Render::SVG_Render.Group<Content>
-
-    public typealias Raw = SVG_Render::SVG_Render.Raw
-
-    public typealias Text = SVG_Render::SVG_Render.Text
-
-    public typealias _Attributes<Content: SVG_Render::SVG_Render.View> = SVG_Render::SVG_Render._Attributes<Content>
 }
 
 extension SVG {
