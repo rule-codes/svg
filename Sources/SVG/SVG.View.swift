@@ -78,63 +78,63 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func x(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG._Attributes<Self> {
+    public func x(_ value: W3C.SVG.SVGGeometry.X?) -> SVG._Attributes<Self> {
         attribute("x", value)
     }
 
-    public func y(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG._Attributes<Self> {
+    public func y(_ value: W3C.SVG.SVGGeometry.Y?) -> SVG._Attributes<Self> {
         attribute("y", value)
     }
 
-    public func width(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG._Attributes<Self> {
+    public func width(_ value: W3C.SVG.SVGGeometry.Width?) -> SVG._Attributes<Self> {
         attribute("width", value)
     }
 
-    public func height(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG._Attributes<Self> {
+    public func height(_ value: W3C.SVG.SVGGeometry.Height?) -> SVG._Attributes<Self> {
         attribute("height", value)
     }
 
-    public func cx(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG._Attributes<Self> {
+    public func cx(_ value: W3C.SVG.SVGGeometry.X?) -> SVG._Attributes<Self> {
         attribute("cx", value)
     }
 
-    public func cy(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG._Attributes<Self> {
+    public func cy(_ value: W3C.SVG.SVGGeometry.Y?) -> SVG._Attributes<Self> {
         attribute("cy", value)
     }
 
-    public func r(_ value: W3C.SVG.`2`.SVGGeometry.Radius?) -> SVG._Attributes<Self> {
+    public func r(_ value: W3C.SVG.SVGGeometry.Radius?) -> SVG._Attributes<Self> {
         attribute("r", value)
     }
 
-    public func rx(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG._Attributes<Self> {
+    public func rx(_ value: W3C.SVG.SVGGeometry.Width?) -> SVG._Attributes<Self> {
         attribute("rx", value)
     }
 
-    public func ry(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG._Attributes<Self> {
+    public func ry(_ value: W3C.SVG.SVGGeometry.Height?) -> SVG._Attributes<Self> {
         attribute("ry", value)
     }
 
-    public func x1(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG._Attributes<Self> {
+    public func x1(_ value: W3C.SVG.SVGGeometry.X?) -> SVG._Attributes<Self> {
         attribute("x1", value)
     }
 
-    public func y1(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG._Attributes<Self> {
+    public func y1(_ value: W3C.SVG.SVGGeometry.Y?) -> SVG._Attributes<Self> {
         attribute("y1", value)
     }
 
-    public func x2(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG._Attributes<Self> {
+    public func x2(_ value: W3C.SVG.SVGGeometry.X?) -> SVG._Attributes<Self> {
         attribute("x2", value)
     }
 
-    public func y2(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG._Attributes<Self> {
+    public func y2(_ value: W3C.SVG.SVGGeometry.Y?) -> SVG._Attributes<Self> {
         attribute("y2", value)
     }
 
-    public func dx(_ value: W3C.SVG.`2`.SVGGeometry.Dx?) -> SVG._Attributes<Self> {
+    public func dx(_ value: W3C.SVG.SVGGeometry.Dx?) -> SVG._Attributes<Self> {
         attribute("dx", value)
     }
 
-    public func dy(_ value: W3C.SVG.`2`.SVGGeometry.Dy?) -> SVG._Attributes<Self> {
+    public func dy(_ value: W3C.SVG.SVGGeometry.Dy?) -> SVG._Attributes<Self> {
         attribute("dy", value)
     }
 
@@ -153,11 +153,11 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func viewBox(_ value: W3C.SVG.`2`.Types.View.Box?) -> SVG._Attributes<Self> {
+    public func viewBox(_ value: W3C.SVG.Types.View.Box?) -> SVG._Attributes<Self> {
         attribute("viewBox", value?.description)
     }
 
-    public func preserveAspectRatio(_ value: W3C.SVG.`2`.Types.Fit?) -> SVG._Attributes<Self> {
+    public func preserveAspectRatio(_ value: W3C.SVG.Types.Fit?) -> SVG._Attributes<Self> {
         attribute("preserveAspectRatio", value?.description)
     }
 
@@ -199,30 +199,30 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func refX(_ value: W3C.SVG.`2`.SVGGeometry.X?) -> SVG._Attributes<Self> {
+    public func refX(_ value: W3C.SVG.SVGGeometry.X?) -> SVG._Attributes<Self> {
         attribute("refX", value)
     }
 
-    public func refY(_ value: W3C.SVG.`2`.SVGGeometry.Y?) -> SVG._Attributes<Self> {
+    public func refY(_ value: W3C.SVG.SVGGeometry.Y?) -> SVG._Attributes<Self> {
         attribute("refY", value)
     }
 
-    public func markerWidth(_ value: W3C.SVG.`2`.SVGGeometry.Width?) -> SVG._Attributes<Self> {
+    public func markerWidth(_ value: W3C.SVG.SVGGeometry.Width?) -> SVG._Attributes<Self> {
         attribute("markerWidth", value)
     }
 
-    public func markerHeight(_ value: W3C.SVG.`2`.SVGGeometry.Height?) -> SVG._Attributes<Self> {
+    public func markerHeight(_ value: W3C.SVG.SVGGeometry.Height?) -> SVG._Attributes<Self> {
         attribute("markerHeight", value)
     }
 }
 
 extension SVG.View {
 
-    public func textLength(_ value: W3C.SVG.`2`.Types.Length?) -> SVG._Attributes<Self> {
+    public func textLength(_ value: W3C.SVG.Types.Length?) -> SVG._Attributes<Self> {
         attribute("textLength", value?.description)
     }
 
-    public func lengthAdjust(_ value: W3C.SVG.`2`.Text.Text.LengthAdjust?) -> SVG._Attributes<Self> {
+    public func lengthAdjust(_ value: W3C.SVG.Text.Text.LengthAdjust?) -> SVG._Attributes<Self> {
         attribute("lengthAdjust", value.map(\.spelling))
     }
 }
@@ -235,7 +235,7 @@ extension SVG.View {
 
 extension SVG.View {
 
-    func timing(_ timing: W3C.SVG.`2`.Animation.Timing) -> SVG._Attributes<Self> {
+    func timing(_ timing: W3C.SVG.Animation.Timing) -> SVG._Attributes<Self> {
         var attributes = SVG.Context.Attributes()
         func set(_ name: String, _ value: String?) {
             if let value { attributes.set(name, value) }
@@ -252,7 +252,7 @@ extension SVG.View {
         return SVG._Attributes(content: self, attributes: attributes)
     }
 
-    func values(_ values: W3C.SVG.`2`.Animation.Values) -> SVG._Attributes<Self> {
+    func values(_ values: W3C.SVG.Animation.Values) -> SVG._Attributes<Self> {
         var attributes = SVG.Context.Attributes()
         func set(_ name: String, _ value: String?) {
             if let value { attributes.set(name, value) }
@@ -272,7 +272,7 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func role(_ role: W3C.SVG.`2`.Accessibility.Role) -> SVG._Attributes<Self> {
+    public func role(_ role: W3C.SVG.Accessibility.Role) -> SVG._Attributes<Self> {
         attribute("role", role.spelling)
     }
 
@@ -315,43 +315,43 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func fill(_ paint: W3C.SVG.`2`.Painting.Paint) -> SVG._Attributes<Self> {
+    public func fill(_ paint: W3C.SVG.Painting.Paint) -> SVG._Attributes<Self> {
         attribute("fill", paint.description)
     }
 
-    public func fillOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+    public func fillOpacity(_ opacity: W3C.SVG.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("fill-opacity", opacity.description)
     }
 
-    public func fillRule(_ rule: W3C.SVG.`2`.Painting.FillRule) -> SVG._Attributes<Self> {
+    public func fillRule(_ rule: W3C.SVG.Painting.FillRule) -> SVG._Attributes<Self> {
         attribute("fill-rule", rule.spelling)
     }
 
-    public func stroke(_ paint: W3C.SVG.`2`.Painting.Paint) -> SVG._Attributes<Self> {
+    public func stroke(_ paint: W3C.SVG.Painting.Paint) -> SVG._Attributes<Self> {
         attribute("stroke", paint.description)
     }
 
-    public func strokeWidth(_ width: W3C.SVG.`2`.Types.Length) -> SVG._Attributes<Self> {
+    public func strokeWidth(_ width: W3C.SVG.Types.Length) -> SVG._Attributes<Self> {
         attribute("stroke-width", width.description)
     }
 
-    public func strokeOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+    public func strokeOpacity(_ opacity: W3C.SVG.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("stroke-opacity", opacity.description)
     }
 
-    public func strokeLinecap(_ cap: W3C.SVG.`2`.Painting.Line.Cap) -> SVG._Attributes<Self> {
+    public func strokeLinecap(_ cap: W3C.SVG.Painting.Line.Cap) -> SVG._Attributes<Self> {
         attribute("stroke-linecap", cap.spelling)
     }
 
-    public func strokeLinejoin(_ join: W3C.SVG.`2`.Painting.Line.Join) -> SVG._Attributes<Self> {
+    public func strokeLinejoin(_ join: W3C.SVG.Painting.Line.Join) -> SVG._Attributes<Self> {
         attribute("stroke-linejoin", join.spelling)
     }
 
-    public func strokeDasharray(_ dashes: W3C.SVG.`2`.Painting.Line.Dashes) -> SVG._Attributes<Self> {
+    public func strokeDasharray(_ dashes: W3C.SVG.Painting.Line.Dashes) -> SVG._Attributes<Self> {
         attribute("stroke-dasharray", dashes.description)
     }
 
-    public func strokeDashoffset(_ offset: W3C.SVG.`2`.Types.Length) -> SVG._Attributes<Self> {
+    public func strokeDashoffset(_ offset: W3C.SVG.Types.Length) -> SVG._Attributes<Self> {
         attribute("stroke-dashoffset", offset.description)
     }
 
@@ -359,50 +359,50 @@ extension SVG.View {
         attribute("stroke-miterlimit", limit)
     }
 
-    public func vectorEffect(_ effect: W3C.SVG.`2`.Painting.VectorEffect) -> SVG._Attributes<Self> {
+    public func vectorEffect(_ effect: W3C.SVG.Painting.VectorEffect) -> SVG._Attributes<Self> {
         attribute("vector-effect", effect.spelling)
     }
 
-    public func paintOrder(_ order: W3C.SVG.`2`.Painting.Order) -> SVG._Attributes<Self> {
+    public func paintOrder(_ order: W3C.SVG.Painting.Order) -> SVG._Attributes<Self> {
         attribute("paint-order", order.description)
     }
 
-    public func shapeRendering(_ rendering: W3C.SVG.`2`.Painting.ShapeRendering) -> SVG._Attributes<Self> {
+    public func shapeRendering(_ rendering: W3C.SVG.Painting.ShapeRendering) -> SVG._Attributes<Self> {
         attribute("shape-rendering", rendering.spelling)
     }
 
-    public func textRendering(_ rendering: W3C.SVG.`2`.Painting.TextRendering) -> SVG._Attributes<Self> {
+    public func textRendering(_ rendering: W3C.SVG.Painting.TextRendering) -> SVG._Attributes<Self> {
         attribute("text-rendering", rendering.spelling)
     }
 
-    public func imageRendering(_ rendering: W3C.SVG.`2`.Painting.ImageRendering) -> SVG._Attributes<Self> {
+    public func imageRendering(_ rendering: W3C.SVG.Painting.ImageRendering) -> SVG._Attributes<Self> {
         attribute("image-rendering", rendering.spelling)
     }
 
-    public func color(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+    public func color(_ color: W3C.SVG.Types.Color) -> SVG._Attributes<Self> {
         attribute("color", color.description)
     }
 
-    public func opacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+    public func opacity(_ opacity: W3C.SVG.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("opacity", opacity.description)
     }
 
-    public func stopColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+    public func stopColor(_ color: W3C.SVG.Types.Color) -> SVG._Attributes<Self> {
         attribute("stop-color", color.description)
     }
 
-    public func stopOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+    public func stopOpacity(_ opacity: W3C.SVG.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("stop-opacity", opacity.description)
     }
 
-    public func transform(_ list: W3C.SVG.`2`.Types.Transform.List) -> SVG._Attributes<Self> {
+    public func transform(_ list: W3C.SVG.Types.Transform.List) -> SVG._Attributes<Self> {
         attribute("transform", list.description)
     }
 }
 
 extension SVG.View {
 
-    public func clipRule(_ rule: W3C.SVG.`2`.Painting.FillRule) -> SVG._Attributes<Self> {
+    public func clipRule(_ rule: W3C.SVG.Painting.FillRule) -> SVG._Attributes<Self> {
         attribute("clip-rule", rule.spelling)
     }
 
@@ -433,85 +433,85 @@ extension SVG.View {
 
 extension SVG.View {
 
-    public func display(_ display: W3C.SVG.`2`.Rendering.Display) -> SVG._Attributes<Self> {
+    public func display(_ display: W3C.SVG.Rendering.Display) -> SVG._Attributes<Self> {
         attribute("display", display.spelling)
     }
 
-    public func visibility(_ visibility: W3C.SVG.`2`.Rendering.Visibility) -> SVG._Attributes<Self> {
+    public func visibility(_ visibility: W3C.SVG.Rendering.Visibility) -> SVG._Attributes<Self> {
         attribute("visibility", visibility.spelling)
     }
 
-    public func mixBlendMode(_ mode: W3C.SVG.`2`.Rendering.BlendMode) -> SVG._Attributes<Self> {
+    public func mixBlendMode(_ mode: W3C.SVG.Rendering.BlendMode) -> SVG._Attributes<Self> {
         attribute("mix-blend-mode", mode.spelling)
     }
 
-    public func isolation(_ isolation: W3C.SVG.`2`.Rendering.Isolation) -> SVG._Attributes<Self> {
+    public func isolation(_ isolation: W3C.SVG.Rendering.Isolation) -> SVG._Attributes<Self> {
         attribute("isolation", isolation.spelling)
     }
 
-    public func pointerEvents(_ events: W3C.SVG.`2`.Interactivity.PointerEvents) -> SVG._Attributes<Self> {
+    public func pointerEvents(_ events: W3C.SVG.Interactivity.PointerEvents) -> SVG._Attributes<Self> {
         attribute("pointer-events", events.spelling)
     }
 
-    public func cursor(_ cursor: W3C.SVG.`2`.Interactivity.Cursor) -> SVG._Attributes<Self> {
+    public func cursor(_ cursor: W3C.SVG.Interactivity.Cursor) -> SVG._Attributes<Self> {
         attribute("cursor", cursor.spelling)
     }
 }
 
 extension SVG.View {
 
-    public func floodColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+    public func floodColor(_ color: W3C.SVG.Types.Color) -> SVG._Attributes<Self> {
         attribute("flood-color", color.description)
     }
 
-    public func floodOpacity(_ opacity: W3C.SVG.`2`.Types.Opacity) -> SVG._Attributes<Self> {
+    public func floodOpacity(_ opacity: W3C.SVG.Types.Opacity) -> SVG._Attributes<Self> {
         attribute("flood-opacity", opacity.description)
     }
 
-    public func lightingColor(_ color: W3C.SVG.`2`.Types.Color) -> SVG._Attributes<Self> {
+    public func lightingColor(_ color: W3C.SVG.Types.Color) -> SVG._Attributes<Self> {
         attribute("lighting-color", color.description)
     }
 }
 
 extension SVG.View {
 
-    public func fontFamily(_ families: W3C.SVG.`2`.Text.Font.Family.List) -> SVG._Attributes<Self> {
+    public func fontFamily(_ families: W3C.SVG.Text.Font.Family.List) -> SVG._Attributes<Self> {
         attribute("font-family", families.description)
     }
 
-    public func fontSize(_ size: W3C.SVG.`2`.Text.Font.Size) -> SVG._Attributes<Self> {
+    public func fontSize(_ size: W3C.SVG.Text.Font.Size) -> SVG._Attributes<Self> {
         attribute("font-size", size.description)
     }
 
-    public func fontWeight(_ weight: W3C.SVG.`2`.Text.Font.Weight) -> SVG._Attributes<Self> {
+    public func fontWeight(_ weight: W3C.SVG.Text.Font.Weight) -> SVG._Attributes<Self> {
         attribute("font-weight", weight.description)
     }
 
-    public func fontStyle(_ style: W3C.SVG.`2`.Text.Font.Style) -> SVG._Attributes<Self> {
+    public func fontStyle(_ style: W3C.SVG.Text.Font.Style) -> SVG._Attributes<Self> {
         attribute("font-style", style.spelling)
     }
 
-    public func fontVariant(_ variant: W3C.SVG.`2`.Text.Font.Variant) -> SVG._Attributes<Self> {
+    public func fontVariant(_ variant: W3C.SVG.Text.Font.Variant) -> SVG._Attributes<Self> {
         attribute("font-variant", variant.spelling)
     }
 
-    public func letterSpacing(_ spacing: W3C.SVG.`2`.Text.Spacing) -> SVG._Attributes<Self> {
+    public func letterSpacing(_ spacing: W3C.SVG.Text.Spacing) -> SVG._Attributes<Self> {
         attribute("letter-spacing", spacing.description)
     }
 
-    public func wordSpacing(_ spacing: W3C.SVG.`2`.Text.Spacing) -> SVG._Attributes<Self> {
+    public func wordSpacing(_ spacing: W3C.SVG.Text.Spacing) -> SVG._Attributes<Self> {
         attribute("word-spacing", spacing.description)
     }
 
-    public func textDecoration(_ decoration: W3C.SVG.`2`.Text.Decoration) -> SVG._Attributes<Self> {
+    public func textDecoration(_ decoration: W3C.SVG.Text.Decoration) -> SVG._Attributes<Self> {
         attribute("text-decoration", decoration.description)
     }
 
-    public func textAnchor(_ anchor: W3C.SVG.`2`.Text.Anchor) -> SVG._Attributes<Self> {
+    public func textAnchor(_ anchor: W3C.SVG.Text.Anchor) -> SVG._Attributes<Self> {
         attribute("text-anchor", anchor.spelling)
     }
 
-    public func dominantBaseline(_ baseline: W3C.SVG.`2`.Text.Baseline) -> SVG._Attributes<Self> {
+    public func dominantBaseline(_ baseline: W3C.SVG.Text.Baseline) -> SVG._Attributes<Self> {
         attribute("dominant-baseline", baseline.spelling)
     }
 }

@@ -1,11 +1,11 @@
 extension SVG {
     @frozen public struct Document<Content: SVG.View>: SVG.View {
-        public let root: W3C.SVG.`2`.Document.SVG
+        public let root: W3C.SVG.Document.SVG
 
         let content: Content
 
         public init(
-            _ root: W3C.SVG.`2`.Document.SVG,
+            _ root: W3C.SVG.Document.SVG,
             @SVG.Builder _ content: () -> Content
         ) {
             self.root = root

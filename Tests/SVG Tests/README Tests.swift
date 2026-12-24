@@ -53,10 +53,10 @@ struct `README Tests` {
 
     @Test
     func `Shapes from values read from outside throw when invalid`() throws {
-        let radius: W3C.SVG.`2`.SVGGeometry.Radius = 3.5
+        let radius: W3C.SVG.SVGGeometry.Radius = 3.5
         let circle = try SVG.circle(cx: 9, cy: 8, r: radius)
         #expect(String(svg { circle }).contains(#"r="3.5""#))
-        let negative: W3C.SVG.`2`.SVGGeometry.Radius = -1
+        let negative: W3C.SVG.SVGGeometry.Radius = -1
         #expect(throws: Magnitude<Double>.Error.negative) {
             try SVG.circle(cx: 9, cy: 8, r: negative)
         }

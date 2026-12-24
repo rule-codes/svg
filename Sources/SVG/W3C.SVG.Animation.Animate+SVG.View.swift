@@ -1,0 +1,24 @@
+import Dictionary_Ordered
+import IETF_RFC_3987
+import Renderer
+import Renderer_Document
+public import W3C_SVG
+
+extension W3C.SVG.Animation.Animate {
+
+    public func callAsFunction<Content: SVG::SVG.View>(
+        @Renderer.Document.Builder _ content: () -> Content
+    ) -> some SVG::SVG.View {
+        SVG::SVG.Element(tag: Self.tagName) { content() }
+            .field("attributeName", self.attributeName)
+            .href(self.href?.value)
+            .timing(self.timing)
+            .values(self.values)
+    }
+}
+
+extension W3C.SVG.Animation.Animate: SVG::SVG.View {
+    public var body: some SVG::SVG.View {
+        self { SVG::SVG.Empty() }
+    }
+}

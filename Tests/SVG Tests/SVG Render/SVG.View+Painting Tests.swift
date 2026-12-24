@@ -106,7 +106,7 @@ extension `Painting Tests` {
 
     @Test
     func `a gradient stop writes its typed offset, colour and opacity`() {
-        let drawn = render(W3C.SVG.`2`.Paint.Stop(offset: .percentage(25), stopColor: .named("red"), stopOpacity: 0.5))
+        let drawn = render(W3C.SVG.Paint.Stop(offset: .percentage(25), stopColor: .named("red"), stopOpacity: 0.5))
         #expect(drawn.contains(#"offset="0.25""#))
         #expect(drawn.contains(#"stop-color="red""#))
         #expect(drawn.contains(#"stop-opacity="0.5""#))

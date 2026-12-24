@@ -421,7 +421,7 @@ struct `Snapshot Tests` {
         let document = testSVG(
             width: 400,
             height: 300,
-            viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 400, height: 300)
+            viewBox: W3C.SVG.Types.View.Box(minX: 0, minY: 0, width: 400, height: 300)
         ) {
             SVG.defs {
                 SVG.linearGradient(id: "bg-gradient", x1: .percentage(0), y1: .percentage(0), x2: .percentage(100), y2: .percentage(100)) {

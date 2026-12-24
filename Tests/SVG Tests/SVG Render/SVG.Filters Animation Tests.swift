@@ -13,12 +13,12 @@ struct `Vocabulary Tests` {
     @Test
     func `a drop shadow filter writes its region and primitives`() {
         let drawn = render(
-            W3C.SVG.`2`.Filters.Filter(id: "shadow", x: .percentage(-10), width: .percentage(120)) {
-                W3C.SVG.`2`.Filters.GaussianBlur(in: .sourceAlpha, stdDeviation: 3, result: "blur")
-                W3C.SVG.`2`.Filters.Offset(in: "blur", dx: 2, dy: 2, result: "moved")
-                W3C.SVG.`2`.Filters.Merge {
-                    W3C.SVG.`2`.Filters.MergeNode(in: "moved")
-                    W3C.SVG.`2`.Filters.MergeNode(in: .sourceGraphic)
+            W3C.SVG.Filters.Filter(id: "shadow", x: .percentage(-10), width: .percentage(120)) {
+                W3C.SVG.Filters.GaussianBlur(in: .sourceAlpha, stdDeviation: 3, result: "blur")
+                W3C.SVG.Filters.Offset(in: "blur", dx: 2, dy: 2, result: "moved")
+                W3C.SVG.Filters.Merge {
+                    W3C.SVG.Filters.MergeNode(in: "moved")
+                    W3C.SVG.Filters.MergeNode(in: .sourceGraphic)
                 }
             }
         )
@@ -37,9 +37,9 @@ struct `Vocabulary Tests` {
     @Test
     func `a component transfer holds one function per channel`() {
         let drawn = render(
-            W3C.SVG.`2`.Filters.ComponentTransfer {
-                W3C.SVG.`2`.Filters.FuncR(type: .table, tableValues: [0, 0.5, 1])
-                W3C.SVG.`2`.Filters.FuncA(type: .linear, slope: 0.5)
+            W3C.SVG.Filters.ComponentTransfer {
+                W3C.SVG.Filters.FuncR(type: .table, tableValues: [0, 0.5, 1])
+                W3C.SVG.Filters.FuncA(type: .linear, slope: 0.5)
             }
         )
         #expect(drawn.contains(#"<feFuncR "#))
@@ -52,7 +52,7 @@ struct `Vocabulary Tests` {
     @Test
     func `a composite writes its operator and coefficients`() {
         let drawn = render(
-            W3C.SVG.`2`.Filters.Composite(in: .sourceGraphic, in2: "noise", operator: .arithmetic, k2: 1, k3: 0.25)
+            W3C.SVG.Filters.Composite(in: .sourceGraphic, in2: "noise", operator: .arithmetic, k2: 1, k3: 0.25)
         )
         #expect(drawn.contains(#"operator="arithmetic""#))
         #expect(drawn.contains(#"in2="noise""#))
@@ -63,7 +63,7 @@ struct `Vocabulary Tests` {
     @Test
     func `an animation writes its timing and values`() {
         let drawn = render(
-            W3C.SVG.`2`.Animation.Animate(
+            W3C.SVG.Animation.Animate(
                 attributeName: "r",
                 dur: .seconds(2),
                 repeatCount: .indefinite,
@@ -88,8 +88,8 @@ struct `Vocabulary Tests` {
     func `a motion follows the path its mpath names`() throws {
         let track = try IETF.RFC.`3987`.IRI.Reference("#track")
         let drawn = render(
-            W3C.SVG.`2`.Animation.Motion(rotate: .auto, dur: .seconds(4)) {
-                W3C.SVG.`2`.Animation.MPath(href: track)
+            W3C.SVG.Animation.Motion(rotate: .auto, dur: .seconds(4)) {
+                W3C.SVG.Animation.MPath(href: track)
             }
         )
         #expect(drawn.contains(#"rotate="auto""#))
@@ -98,19 +98,19 @@ struct `Vocabulary Tests` {
 
     @Test
     func `a motion path is written as path data`() throws {
-        let path = try W3C.SVG.`2`.Paths.Path.Parser.parse("M 0 0 L 10 10")
-        let drawn = render(W3C.SVG.`2`.Animation.Motion(path: path, dur: .seconds(4)))
+        let path = try W3C.SVG.Paths.Path.Parser.parse("M 0 0 L 10 10")
+        let drawn = render(W3C.SVG.Animation.Motion(path: path, dur: .seconds(4)))
         #expect(drawn.contains(#"path="M0,0 L10,10""#))
     }
 
     @Test
     func `a transform animation and a set write their own attributes`() {
         let turn = render(
-            W3C.SVG.`2`.Animation.Transform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
+            W3C.SVG.Animation.Transform(attributeName: "transform", type: .rotate, dur: .seconds(1), from: "0 50 50", to: "360 50 50")
         )
         #expect(turn.contains(#"type="rotate""#))
         #expect(turn.contains(#"from="0 50 50""#))
-        let set = render(W3C.SVG.`2`.Animation.Set(attributeName: "visibility", to: "hidden", begin: "click"))
+        let set = render(W3C.SVG.Animation.Set(attributeName: "visibility", to: "hidden", begin: "click"))
         #expect(set.contains(#"to="hidden""#))
         #expect(set.contains(#"begin="click""#))
     }
@@ -196,10 +196,10 @@ struct `Vocabulary Tests` {
 
     @Test
     func `preserveAspectRatio is typed on the root and on images`() throws {
-        let root = render(W3C.SVG.`2`.Document.SVG(preserveAspectRatio: .xMidYMidSlice))
+        let root = render(W3C.SVG.Document.SVG(preserveAspectRatio: .xMidYMidSlice))
         #expect(root.contains(#"preserveAspectRatio="xMidYMid slice""#))
         let image = render(
-            W3C.SVG.`2`.Embedded.Image(href: try IETF.RFC.`3987`.IRI.Reference("a.png"), preserveAspectRatio: .stretch)
+            W3C.SVG.Embedded.Image(href: try IETF.RFC.`3987`.IRI.Reference("a.png"), preserveAspectRatio: .stretch)
         )
         #expect(image.contains(#"preserveAspectRatio="none""#))
     }
@@ -207,12 +207,12 @@ struct `Vocabulary Tests` {
     @Test
     func `text writes its rotate, textLength and lengthAdjust fields`() {
         let drawn = render(
-            W3C.SVG.`2`.Text.Text(rotate: [0, 15, 30], textLength: 120, lengthAdjust: .spacingAndGlyphs, content: "abc")
+            W3C.SVG.Text.Text(rotate: [0, 15, 30], textLength: 120, lengthAdjust: .spacingAndGlyphs, content: "abc")
         )
         #expect(drawn.contains(#"rotate="0 15 30""#))
         #expect(drawn.contains(#"textLength="120""#))
         #expect(drawn.contains(#"lengthAdjust="spacingAndGlyphs""#))
-        let span = render(W3C.SVG.`2`.Text.TSpan(rotate: [90], content: "x"))
+        let span = render(W3C.SVG.Text.TSpan(rotate: [90], content: "x"))
         #expect(span.contains(#"rotate="90""#))
     }
 }

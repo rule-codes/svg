@@ -88,7 +88,7 @@ struct `Container Tests` {
             SVG.defs {
                 SVG.symbol(
                     id: "mySymbol",
-                    viewBox: W3C.SVG.`2`.Types.View.Box(minX: 0, minY: 0, width: 100, height: 100)
+                    viewBox: W3C.SVG.Types.View.Box(minX: 0, minY: 0, width: 100, height: 100)
                 ) {
                     SVG.circle(cx: 50, cy: 50, r: 40)
                         .fill(.named("green"))

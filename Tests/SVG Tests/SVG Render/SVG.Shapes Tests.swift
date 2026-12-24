@@ -11,34 +11,34 @@ private func render(_ view: some SVG.View) -> String {
 @Suite
 struct `Shapes Tests` {
 
-    static var circle: W3C.SVG.`2`.SVGGeometry.Circle {
-        get throws { try W3C.SVG.`2`.SVGGeometry.Circle(cx: 1, cy: 2, r: W3C.SVG.`2`.SVGGeometry.Radius(3)) }
+    static var circle: W3C.SVG.SVGGeometry.Circle {
+        get throws { try W3C.SVG.SVGGeometry.Circle(cx: 1, cy: 2, r: W3C.SVG.SVGGeometry.Radius(3)) }
     }
 
-    static var ellipse: W3C.SVG.`2`.SVGGeometry.Ellipse {
-        get throws { try W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 1, cy: 2, rx: W3C.SVG.`2`.SVGGeometry.Width(4), ry: W3C.SVG.`2`.SVGGeometry.Height(3)) }
+    static var ellipse: W3C.SVG.SVGGeometry.Ellipse {
+        get throws { try W3C.SVG.SVGGeometry.Ellipse(cx: 1, cy: 2, rx: W3C.SVG.SVGGeometry.Width(4), ry: W3C.SVG.SVGGeometry.Height(3)) }
     }
 
-    static let triangle = W3C.SVG.`2`.SVGGeometry.Polygon((0, 0), (4, 0), (0, 3))
+    static let triangle = W3C.SVG.SVGGeometry.Polygon((0, 0), (4, 0), (0, 3))
 
     @Test
     func `a shape is drawn as the element of its geometry`() throws {
         #expect(try render(Self.circle) == #"<circle r="3" cy="2" cx="1"></circle>"#)
         #expect(try render(Self.ellipse) == #"<ellipse ry="3" rx="4" cy="2" cx="1"></ellipse>"#)
         #expect(render(Self.triangle) == #"<polygon points="0,0 4,0 0,3"></polygon>"#)
-        #expect(render(W3C.SVG.`2`.SVGGeometry.Rectangle(x: 1, y: 2, width: 3, height: 4)) == #"<rect height="4" width="3" y="2" x="1"></rect>"#)
-        #expect(render(W3C.SVG.`2`.Shapes.Line(x1: 1, y1: 2, x2: 3, y2: 4)) == #"<line y2="4" x2="3" y1="2" x1="1"></line>"#)
+        #expect(render(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: 3, height: 4)) == #"<rect height="4" width="3" y="2" x="1"></rect>"#)
+        #expect(render(W3C.SVG.Shapes.Line(x1: 1, y1: 2, x2: 3, y2: 4)) == #"<line y2="4" x2="3" y1="2" x1="1"></line>"#)
     }
 
     @Test
     func `a path's geometry is drawn as path data`() throws {
-        let path = try W3C.SVG.`2`.Paths.Path.Parser.parse("M 0 0 L 4 3")
+        let path = try W3C.SVG.Paths.Path.Parser.parse("M 0 0 L 4 3")
         #expect(render(path.svg) == #"<path d="M0,0 L4,3"></path>"#)
     }
 
     @Test
     func `a shape holds the animation written inside it`() throws {
-        let grown = try Self.circle { W3C.SVG.`2`.Animation.Set(attributeName: "r", to: "5") }
+        let grown = try Self.circle { W3C.SVG.Animation.Set(attributeName: "r", to: "5") }
         #expect(render(grown) == #"<circle r="3" cy="2" cx="1"><set to="5" attributeName="r"></set></circle>"#)
     }
 
