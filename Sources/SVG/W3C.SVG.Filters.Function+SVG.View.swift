@@ -9,7 +9,7 @@ extension W3C.SVG.Filters.Function {
         @Renderer.Document.Builder _ content: () -> Content
     ) -> some SVG::SVG.View {
         SVG::SVG.Element(tag: Self.tagName) { content() }
-            .field("type", self.type.map(\.spelling))
+            .field("type", self.type.map { $0.spelling })
             .field("tableValues", self.tableValues?.description)
             .attribute("slope", self.slope)
             .attribute("intercept", self.intercept)

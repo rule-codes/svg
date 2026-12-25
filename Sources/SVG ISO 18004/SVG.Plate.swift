@@ -26,7 +26,8 @@
             ) {
                 SVG.rect(x: 0, y: 0, width: .quantized(Double(symbol.extent)), height: .quantized(Double(symbol.extent)))
                     .attribute("fill", "#fff")
-                SVG.path(d: SVG.Code(symbol).d)
+                SVG.Element(tag: SVG.path.tagName)
+                    .d(SVG.Code(symbol).d)
                     .attribute("fill", "#000")
             }
             .attribute("shape-rendering", "crispEdges")

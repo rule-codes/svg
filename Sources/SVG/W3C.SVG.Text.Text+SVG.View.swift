@@ -11,10 +11,7 @@ extension W3C.SVG.Text.Text {
         @Renderer.Document.Builder _ content: () -> Content
     ) -> some SVG::SVG.View {
         SVG::SVG.Element(tag: Self.tagName) {
-            if let textContent = self.content {
-                SVG::SVG.Text(textContent)
-            }
-            content()
+            Renderer.Document.Pair(first: self.content.map { SVG::SVG.Text($0) }, second: content())
         }
         .x(self.x)
         .y(self.y)

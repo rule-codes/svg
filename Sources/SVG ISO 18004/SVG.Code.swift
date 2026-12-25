@@ -24,7 +24,8 @@
                     )
                 )
             ) {
-                SVG.path(d: self.d)
+                SVG.Element(tag: SVG.path.tagName)
+                    .d(self.d)
                     .attribute("shape-rendering", "crispEdges")
             }
         }
@@ -34,6 +35,7 @@
         var d: String {
             var result = ""
             let quiet = ISO.`18004`.Symbol.quiet
+            result.reserveCapacity(symbol.size * (symbol.size + 1) / 2 * "M180 180h177v1h-177z".utf8.count)
             for (row, line) in symbol.modules.enumerated() {
                 var column = 0
                 while column < line.count {
@@ -43,8 +45,16 @@
                     }
                     let start = column
                     while column < line.count, line[column] { column += 1 }
-                    let run = column - start
-                    result += "M\(start + quiet) \(row + quiet)h\(run)v1h-\(run)z"
+                    let run = String(column - start)
+                    result += "M"
+                    result += String(start + quiet)
+                    result += " "
+                    result += String(row + quiet)
+                    result += "h"
+                    result += run
+                    result += "v1h-"
+                    result += run
+                    result += "z"
                 }
             }
             return result
