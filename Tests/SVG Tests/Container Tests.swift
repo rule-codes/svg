@@ -29,7 +29,7 @@ struct `Container Tests` {
         let rendered = String(svgElement)
         #expect(rendered.contains(#"<g"#))
         #expect(rendered.contains(#"transform="translate(50"#))
-        #expect(rendered.contains(#"</g>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -45,7 +45,7 @@ struct `Container Tests` {
         #expect(rendered.contains(#"<g"#))
         #expect(rendered.contains(#"<circle"#))
         #expect(rendered.contains(#"<rect"#))
-        #expect(rendered.contains(#"</g>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test

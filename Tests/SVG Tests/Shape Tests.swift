@@ -20,7 +20,7 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"fill="red""#))
         #expect(rendered.contains(#"stroke="black""#))
         #expect(rendered.contains(#"stroke-width="3""#))
-        #expect(rendered.contains(#"</circle>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -39,7 +39,7 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"rx="5""#))
         #expect(rendered.contains(#"fill="blue""#))
         #expect(rendered.contains(#"opacity="0.5""#))
-        #expect(rendered.contains(#"</rect>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -54,7 +54,7 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"rx="80""#))
         #expect(rendered.contains(#"ry="40""#))
         #expect(rendered.contains(#"fill="green""#))
-        #expect(rendered.contains(#"</ellipse>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -71,7 +71,7 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"y2="100""#))
         #expect(rendered.contains(#"stroke="red""#))
         #expect(rendered.contains(#"stroke-width="2""#))
-        #expect(rendered.contains(#"</line>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -87,7 +87,7 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"fill="lime""#))
         #expect(rendered.contains(#"stroke="purple""#))
         #expect(rendered.contains(#"stroke-width="1""#))
-        #expect(rendered.contains(#"</polygon>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 
     @Test
@@ -103,6 +103,6 @@ struct `Shape Tests` {
         #expect(rendered.contains(#"fill="none""#))
         #expect(rendered.contains(#"stroke="black""#))
         #expect(rendered.contains(#"stroke-width="3""#))
-        #expect(rendered.contains(#"</polyline>"#))
+        #expect(rendered.contains(#"/>"#))
     }
 }

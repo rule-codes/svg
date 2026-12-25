@@ -30,7 +30,7 @@ struct `Vocabulary Tests` {
         #expect(drawn.contains(#"in="SourceAlpha""#))
         #expect(drawn.contains(#"stdDeviation="3""#))
         #expect(drawn.contains(#"result="blur""#))
-        #expect(drawn.contains(#"<feMergeNode in="SourceGraphic"></feMergeNode>"#))
+        #expect(drawn.contains(#"<feMergeNode in="SourceGraphic"/>"#))
         #expect(drawn.hasSuffix("</feMerge></filter>"))
     }
 
@@ -93,7 +93,7 @@ struct `Vocabulary Tests` {
             }
         )
         #expect(drawn.contains(#"rotate="auto""#))
-        #expect(drawn.contains(##"<mpath href="#track"></mpath>"##))
+        #expect(drawn.contains(##"<mpath href="#track"/>"##))
     }
 
     @Test
@@ -168,7 +168,7 @@ struct `Vocabulary Tests` {
             #"lighting-color="white""#, #"flood-opacity="0.25""#, #"flood-color="red""#, #"stop-opacity="0.5""#, #"image-rendering="pixelated""#,
             #"text-rendering="geometricPrecision""#, ##"xlink:href="#a""##, #"xmlns="http://www.w3.org/2000/svg""#,
         ]
-        #expect(drawn == "<text \(attributes.joined(separator: " "))></text>")
+        #expect(drawn == "<text \(attributes.joined(separator: " "))/>")
     }
 
     @Test

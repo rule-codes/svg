@@ -10,6 +10,8 @@ extension SVG {
         public let configuration: SVG.Context.Configuration
 
         public var indentation: [Byte]
+
+        var layout = Layout()
     }
 }
 

@@ -33,7 +33,7 @@ struct `Effect Tests` {
         let rendered = String(drawing)
         #expect(rendered.contains(#"preserveAspectRatio="xMidYMid meet""#))
         #expect(rendered.contains("<filter "))
-        #expect(rendered.contains(#"<feMergeNode in="SourceGraphic"></feMergeNode>"#))
+        #expect(rendered.contains(#"<feMergeNode in="SourceGraphic"/>"#))
         #expect(rendered.contains("<animate "))
         #expect(rendered.contains(#"repeatCount="indefinite""#))
         #expect(rendered.contains(#"role="graphics-symbol""#))
@@ -57,7 +57,7 @@ struct `Effect Tests` {
                 }
             }
         )
-        #expect(rendered.contains(##"<mpath href="#track"></mpath>"##))
+        #expect(rendered.contains(##"<mpath href="#track"/>"##))
         #expect(rendered.contains(#"begin="click""#))
     }
 }

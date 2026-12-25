@@ -13,7 +13,7 @@ private func render(_ view: some SVG.View) -> String {
         func `renders element with tag`() {
             let element = SVG.Element(tag: "circle") { SVG.Empty() }
             let string = render(element)
-            #expect(string == "<circle></circle>")
+            #expect(string == "<circle/>")
         }
 
         @Test
@@ -42,7 +42,7 @@ private func render(_ view: some SVG.View) -> String {
             let bytes = [Byte](element)
             #expect(
                 bytes.map(\.bitPattern)
-                    == Array("<g fill=\"&quot;&apos;&amp;&lt;&gt;é🙂\"></g>".utf8)
+                    == Array("<g fill=\"&quot;&apos;&amp;&lt;&gt;é🙂\"/>".utf8)
             )
         }
 
@@ -54,7 +54,7 @@ private func render(_ view: some SVG.View) -> String {
             let string = render(outer)
             #expect(string.contains("<svg>"))
             #expect(string.contains("<circle"))
-            #expect(string.contains("</circle>"))
+            #expect(string.contains("<circle fill=\"red\"/>"))
             #expect(string.contains("</svg>"))
         }
 
@@ -62,7 +62,7 @@ private func render(_ view: some SVG.View) -> String {
         func `element with empty content`() {
             let element = SVG.Element(tag: "defs") { SVG.Empty() }
             let string = render(element)
-            #expect(string == "<defs></defs>")
+            #expect(string == "<defs/>")
         }
     }
 }

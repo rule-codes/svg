@@ -23,29 +23,29 @@ struct `Shapes Tests` {
 
     @Test
     func `a shape is drawn as the element of its geometry`() throws {
-        #expect(try render(Self.circle) == #"<circle r="3" cy="2" cx="1"></circle>"#)
-        #expect(try render(Self.ellipse) == #"<ellipse ry="3" rx="4" cy="2" cx="1"></ellipse>"#)
-        #expect(render(Self.triangle) == #"<polygon points="0,0 4,0 0,3"></polygon>"#)
-        #expect(render(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: 3, height: 4)) == #"<rect height="4" width="3" y="2" x="1"></rect>"#)
-        #expect(render(W3C.SVG.Shapes.Line(x1: 1, y1: 2, x2: 3, y2: 4)) == #"<line y2="4" x2="3" y1="2" x1="1"></line>"#)
+        #expect(try render(Self.circle) == #"<circle r="3" cy="2" cx="1"/>"#)
+        #expect(try render(Self.ellipse) == #"<ellipse ry="3" rx="4" cy="2" cx="1"/>"#)
+        #expect(render(Self.triangle) == #"<polygon points="0,0 4,0 0,3"/>"#)
+        #expect(render(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: 3, height: 4)) == #"<rect height="4" width="3" y="2" x="1"/>"#)
+        #expect(render(W3C.SVG.Shapes.Line(x1: 1, y1: 2, x2: 3, y2: 4)) == #"<line y2="4" x2="3" y1="2" x1="1"/>"#)
     }
 
     @Test
     func `a path's geometry is drawn as path data`() throws {
         let path = try W3C.SVG.Paths.Path.Parser.parse("M 0 0 L 4 3")
-        #expect(render(path.svg) == #"<path d="M0,0 L4,3"></path>"#)
+        #expect(render(path.svg) == #"<path d="M0,0 L4,3"/>"#)
     }
 
     @Test
     func `a shape holds the animation written inside it`() throws {
         let grown = try Self.circle { W3C.SVG.Animation.Set(attributeName: "r", to: "5") }
-        #expect(render(grown) == #"<circle r="3" cy="2" cx="1"><set to="5" attributeName="r"></set></circle>"#)
+        #expect(render(grown) == #"<circle r="3" cy="2" cx="1"><set to="5" attributeName="r"/></circle>"#)
     }
 
     @Test
     func `a shape takes the attributes that no element has as a field`() throws {
         let drawn = try Self.circle.id("dot").style("opacity: 0.5").pathLength(1).transform([.translate(x: 1, y: 2)])
-        #expect(render(drawn) == #"<circle transform="translate(1 2)" pathLength="1" style="opacity: 0.5" id="dot" r="3" cy="2" cx="1"></circle>"#)
+        #expect(render(drawn) == #"<circle transform="translate(1 2)" pathLength="1" style="opacity: 0.5" id="dot" r="3" cy="2" cx="1"/>"#)
     }
 }
 
@@ -81,27 +81,27 @@ struct `Composition Tests` {
     @Test
     func `a pair draws both views, and neither passes its attributes to the other`() {
         let dot = SVG.Element<Never>(tag: "circle")
-        #expect(render(Renderer.Document.Pair(first: dot.id("a"), second: dot)) == #"<circle id="a"></circle><circle></circle>"#)
+        #expect(render(Renderer.Document.Pair(first: dot.id("a"), second: dot)) == #"<circle id="a"/><circle/>"#)
     }
 
     @Test
     func `attributes given by name are written in the order given, and one without a value is left out`() {
         let drawn = SVG.Element<Never>(tag: "g").attribute("a", "1").attribute("b", "2").attribute("c", nil)
-        #expect(render(drawn) == #"<g a="1" b="2"></g>"#)
+        #expect(render(drawn) == #"<g a="1" b="2"/>"#)
     }
 
     static let nested = SVG.Element(tag: "g") { SVG.Element<Never>(tag: "circle") }
 
     @Test
     func `a view is drawn as a string in the layout asked`() {
-        #expect(String(Self.nested) == "<g><circle></circle></g>")
-        #expect(String(Self.nested, configuration: .pretty) == "<g>\n  <circle>\n  </circle>\n</g>")
+        #expect(String(Self.nested) == "<g><circle/></g>")
+        #expect(String(Self.nested, configuration: .pretty) == "<g>\n  <circle/>\n</g>")
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `an async caller gets the same string`() async {
-        #expect(await String(Self.nested) == "<g><circle></circle></g>")
-        #expect(await String(Self.nested, configuration: .pretty) == "<g>\n  <circle>\n  </circle>\n</g>")
+        #expect(await String(Self.nested) == "<g><circle/></g>")
+        #expect(await String(Self.nested, configuration: .pretty) == "<g>\n  <circle/>\n</g>")
     }
 
     @Test

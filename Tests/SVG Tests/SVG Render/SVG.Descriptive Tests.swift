@@ -32,7 +32,7 @@ struct `Descriptive Tests` {
             }
         )
         #expect(drawn.contains(#"<metadata id="meta">"#))
-        #expect(drawn.contains("<rdf:RDF>"))
+        #expect(drawn.contains("<rdf:RDF/>"))
         #expect(drawn.contains("</metadata>"))
     }
 }
@@ -42,11 +42,11 @@ extension `Descriptive Tests` {
     func `an element writes its own fields in the same order as the modifiers`() {
         #expect(
             render(W3C.SVG.Paint.Stop(offset: 0, stopColor: .named("white"), stopOpacity: 1))
-                == #"<stop stop-opacity="1" stop-color="white" offset="0"></stop>"#
+                == #"<stop stop-opacity="1" stop-color="white" offset="0"/>"#
         )
         #expect(
             render(W3C.SVG.Document.SVG(width: 10, height: 20))
-                == #"<svg height="20" width="10"></svg>"#
+                == #"<svg height="20" width="10"/>"#
         )
     }
 }

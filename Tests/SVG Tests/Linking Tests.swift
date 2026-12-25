@@ -28,7 +28,7 @@ struct `Linking Tests` {
         #expect(rendered.contains("<style>.label { font: 12px sans-serif }</style>"))
         #expect(rendered.contains(#"<a href="https://rule.codes">"#))
         #expect(rendered.contains(##"<textPath startOffset="50%" href="#curve">rule.codes</textPath>"##))
-        #expect(rendered.contains(#"<view viewBox="0 0 100 100" id="left"></view>"#))
+        #expect(rendered.contains(#"<view viewBox="0 0 100 100" id="left"/>"#))
     }
 
     @Test

@@ -16,8 +16,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="100" width="100">
-                  <circle stroke-width="2" stroke="black" fill="red" r="40" cy="50" cx="50">
-                  </circle>
+                  <circle stroke-width="2" stroke="black" fill="red" r="40" cy="50" cx="50"/>
                 </svg>
                 """
         )
@@ -36,8 +35,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="80" width="120">
-                  <rect opacity="0.7" fill="blue" ry="5" rx="5" height="60" width="100" y="10" x="10">
-                  </rect>
+                  <rect opacity="0.7" fill="blue" ry="5" rx="5" height="60" width="100" y="10" x="10"/>
                 </svg>
                 """
         )
@@ -55,8 +53,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="100" width="200">
-                  <ellipse stroke="purple" stroke-width="3" fill="green" ry="40" rx="80" cy="50" cx="100">
-                  </ellipse>
+                  <ellipse stroke="purple" stroke-width="3" fill="green" ry="40" rx="80" cy="50" cx="100"/>
                 </svg>
                 """
         )
@@ -74,8 +71,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="200" width="200">
-                  <line stroke-dasharray="5 5" stroke-width="2" stroke="red" y2="190" x2="190" y1="10" x1="10">
-                  </line>
+                  <line stroke-dasharray="5 5" stroke-width="2" stroke="red" y2="190" x2="190" y1="10" x1="10"/>
                 </svg>
                 """
         )
@@ -93,8 +89,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="200" width="200">
-                  <polygon stroke-width="1" stroke="purple" fill="lime" points="100,10 40,198 190,78 10,78 160,198">
-                  </polygon>
+                  <polygon stroke-width="1" stroke="purple" fill="lime" points="100,10 40,198 190,78 10,78 160,198"/>
                 </svg>
                 """
         )
@@ -112,8 +107,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="200" width="200">
-                  <polyline stroke-width="3" stroke="black" fill="none" points="20,20 40,25 60,40 80,120 120,140 200,180">
-                  </polyline>
+                  <polyline stroke-width="3" stroke="black" fill="none" points="20,20 40,25 60,40 80,120 120,140 200,180"/>
                 </svg>
                 """
         )
@@ -130,8 +124,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="200" width="200">
-                  <path stroke="black" fill="orange" d="M 10 10 L 90 10 L 50 80 Z">
-                  </path>
+                  <path stroke="black" fill="orange" d="M 10 10 L 90 10 L 50 80 Z"/>
                 </svg>
                 """
         )
@@ -154,10 +147,8 @@ struct `Snapshot Tests` {
                 == """
                 <svg height="200" width="200">
                   <g>
-                    <circle opacity="0.5" fill="red" r="30" cy="50" cx="50">
-                    </circle>
-                    <rect opacity="0.5" fill="red" height="60" width="80" y="100" x="100">
-                    </rect>
+                    <circle opacity="0.5" fill="red" r="30" cy="50" cx="50"/>
+                    <rect opacity="0.5" fill="red" height="60" width="80" y="100" x="100"/>
                   </g>
                 </svg>
                 """
@@ -189,14 +180,11 @@ struct `Snapshot Tests` {
                 <svg height="200" width="300">
                   <g>
                     <g transform="translate(50 50)">
-                      <circle fill="blue" r="20" cy="0" cx="0">
-                      </circle>
-                      <rect fill="blue" height="20" width="40" y="-10" x="30">
-                      </rect>
+                      <circle fill="blue" r="20" cy="0" cx="0"/>
+                      <rect fill="blue" height="20" width="40" y="-10" x="30"/>
                     </g>
                     <g transform="rotate(45)">
-                      <rect fill="green" height="30" width="30" y="-15" x="-15">
-                      </rect>
+                      <rect fill="green" height="30" width="30" y="-15" x="-15"/>
                     </g>
                   </g>
                 </svg>
@@ -218,8 +206,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="100" width="300">
-                  <text fill="black" font-size="24" font-family="Arial" y="30" x="10">Hello, SVG!
-                  </text>
+                  <text fill="black" font-size="24" font-family="Arial" y="30" x="10">Hello, SVG!</text>
                 </svg>
                 """
         )
@@ -245,14 +232,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="100" width="300">
-                  <text font-size="16" y="30" x="10">
-                    <tspan>First line
-                    </tspan>
-                    <tspan fill="red" dy="20" x="10">Second line
-                    </tspan>
-                    <tspan font-weight="bold" dy="20" x="10">Third line
-                    </tspan>
-                  </text>
+                  <text font-size="16" y="30" x="10"><tspan>First line</tspan><tspan fill="red" dy="20" x="10">Second line</tspan><tspan font-weight="bold" dy="20" x="10">Third line</tspan></text>
                 </svg>
                 """
         )
@@ -283,14 +263,11 @@ struct `Snapshot Tests` {
                 <svg height="100" width="200">
                   <defs>
                     <linearGradient y2="0%" x2="100%" y1="0%" x1="0%" id="grad1">
-                      <stop stop-color="rgb(255, 255, 0)" offset="0">
-                      </stop>
-                      <stop stop-color="rgb(255, 0, 0)" offset="1">
-                      </stop>
+                      <stop stop-color="rgb(255, 255, 0)" offset="0"/>
+                      <stop stop-color="rgb(255, 0, 0)" offset="1"/>
                     </linearGradient>
                   </defs>
-                  <rect fill="url(#grad1)" height="80" width="180" y="10" x="10">
-                  </rect>
+                  <rect fill="url(#grad1)" height="80" width="180" y="10" x="10"/>
                 </svg>
                 """
         )
@@ -320,14 +297,11 @@ struct `Snapshot Tests` {
                 <svg height="200" width="200">
                   <defs>
                     <radialGradient r="50%" cy="50%" cx="50%" id="grad2">
-                      <stop stop-color="white" offset="0">
-                      </stop>
-                      <stop stop-color="blue" offset="1">
-                      </stop>
+                      <stop stop-color="white" offset="0"/>
+                      <stop stop-color="blue" offset="1"/>
                     </radialGradient>
                   </defs>
-                  <circle fill="url(#grad2)" r="80" cy="100" cx="100">
-                  </circle>
+                  <circle fill="url(#grad2)" r="80" cy="100" cx="100"/>
                 </svg>
                 """
         )
@@ -344,8 +318,7 @@ struct `Snapshot Tests` {
             String(document, configuration: .pretty)
                 == """
                 <svg height="300" width="300">
-                  <rect transform="translate(100 100) rotate(45) scale(0.5 0.5)" fill="red" height="100" width="100" y="50" x="50">
-                  </rect>
+                  <rect transform="translate(100 100) rotate(45) scale(0.5 0.5)" fill="red" height="100" width="100" y="50" x="50"/>
                 </svg>
                 """
         )
@@ -370,12 +343,10 @@ struct `Snapshot Tests` {
                 <svg height="200" width="200">
                   <defs>
                     <clipPath id="clip1">
-                      <circle r="50" cy="100" cx="100">
-                      </circle>
+                      <circle r="50" cy="100" cx="100"/>
                     </clipPath>
                   </defs>
-                  <rect clip-path="url(#clip1)" fill="blue" height="200" width="200" y="0" x="0">
-                  </rect>
+                  <rect clip-path="url(#clip1)" fill="blue" height="200" width="200" y="0" x="0"/>
                 </svg>
                 """
         )
@@ -403,14 +374,11 @@ struct `Snapshot Tests` {
                 <svg height="200" width="200">
                   <defs>
                     <mask id="mask1">
-                      <rect fill="white" height="200" width="200" y="0" x="0">
-                      </rect>
-                      <circle fill="black" r="50" cy="100" cx="100">
-                      </circle>
+                      <rect fill="white" height="200" width="200" y="0" x="0"/>
+                      <circle fill="black" r="50" cy="100" cx="100"/>
                     </mask>
                   </defs>
-                  <rect mask="url(#mask1)" fill="red" height="200" width="200" y="0" x="0">
-                  </rect>
+                  <rect mask="url(#mask1)" fill="red" height="200" width="200" y="0" x="0"/>
                 </svg>
                 """
         )
@@ -461,24 +429,18 @@ struct `Snapshot Tests` {
                 <svg viewBox="0 0 400 300" height="300" width="400">
                   <defs>
                     <linearGradient y2="100%" x2="100%" y1="0%" x1="0%" id="bg-gradient">
-                      <stop stop-color="#667eea" offset="0">
-                      </stop>
-                      <stop stop-color="#764ba2" offset="1">
-                      </stop>
+                      <stop stop-color="#667eea" offset="0"/>
+                      <stop stop-color="#764ba2" offset="1"/>
                     </linearGradient>
                     <clipPath id="star-clip">
-                      <path d="M50,5 L61,35 L95,35 L69,57 L80,91 L50,70 L20,91 L31,57 L5,35 L39,35 Z">
-                      </path>
+                      <path d="M50,5 L61,35 L95,35 L69,57 L80,91 L50,70 L20,91 L31,57 L5,35 L39,35 Z"/>
                     </clipPath>
                   </defs>
-                  <rect fill="url(#bg-gradient)" height="300" width="400" y="0" x="0">
-                  </rect>
+                  <rect fill="url(#bg-gradient)" height="300" width="400" y="0" x="0"/>
                   <g transform="translate(150 100) scale(2 2)" clip-path="url(#star-clip)">
-                    <rect fill="yellow" height="100" width="100" y="0" x="0">
-                    </rect>
+                    <rect fill="yellow" height="100" width="100" y="0" x="0"/>
                   </g>
-                  <text text-anchor="middle" fill="white" font-size="24" font-family="Arial" y="250" x="200">SVG Snapshot Testing
-                  </text>
+                  <text text-anchor="middle" fill="white" font-size="24" font-family="Arial" y="250" x="200">SVG Snapshot Testing</text>
                 </svg>
                 """
         )

@@ -19,6 +19,8 @@ extension SVG.Text {
         into buffer: inout Buffer,
         context: inout SVG.Context
     ) where Buffer.Element == Byte {
+        guard !svg.text.isEmpty else { return }
+        context.leaveBlock(in: &buffer)
         buffer.reserveCapacity(buffer.count + svg.text.utf8.count)
         for byte in svg.text.utf8.lazy.map(Byte.init(bitPattern:)) {
             switch byte {

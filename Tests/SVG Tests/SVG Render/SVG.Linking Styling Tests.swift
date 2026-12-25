@@ -20,7 +20,7 @@ struct `Markup Tests` {
         #expect(drawn.hasPrefix("<a "))
         #expect(drawn.contains(#"href="https://rule.codes""#))
         #expect(drawn.contains(#"target="_blank""#))
-        #expect(drawn.contains("<circle></circle></a>"))
+        #expect(drawn.contains("<circle/></a>"))
     }
 
     @Test
@@ -28,7 +28,7 @@ struct `Markup Tests` {
         let drawn = render(
             W3C.SVG.Linking.View(id: "zoom", viewBox: .init(minX: 0, minY: 0, width: 10, height: 10))
         )
-        #expect(drawn == #"<view viewBox="0 0 10 10" id="zoom"></view>"#)
+        #expect(drawn == #"<view viewBox="0 0 10 10" id="zoom"/>"#)
     }
 
     @Test
@@ -45,7 +45,7 @@ struct `Markup Tests` {
         )
         #expect(
             render(W3C.SVG.Scripting.Script(href: try IETF.RFC.`3987`.IRI.Reference("app.js")))
-                == #"<script href="app.js"></script>"#
+                == #"<script href="app.js"/>"#
         )
     }
 
@@ -69,7 +69,7 @@ struct `Markup Tests` {
     @Test
     func `an attribute with an empty value is written with an empty value, as XML requires`() {
         let drawn = render(SVG.Element(tag: "rect") { SVG.Empty() }.attribute("data-empty"))
-        #expect(drawn == #"<rect data-empty=""></rect>"#)
+        #expect(drawn == #"<rect data-empty=""/>"#)
     }
 
     @Test

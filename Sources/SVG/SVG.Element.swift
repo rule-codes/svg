@@ -23,10 +23,7 @@ extension SVG.Element {
         into buffer: inout Buffer,
         context: inout SVG.Context
     ) where Buffer.Element == Byte {
-        if !context.indentation.isEmpty {
-            buffer.append(contentsOf: context.configuration.newline)
-        }
-        buffer.append(contentsOf: context.indentation)
+        context.startLine(in: &buffer)
 
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
         buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
@@ -64,6 +61,9 @@ extension SVG.Element {
             buffer.append(Byte(bitPattern: ASCII.Character.Graphic.quotationMark))
         }
         buffer.append(Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign))
+        let opened = buffer.count
+        let outer = context.layout
+        context.layout = .init(isInline: outer.isInline || svg.tag == "text")
 
         if let content = svg.content {
             let oldAttributes = context.attributes
@@ -77,12 +77,22 @@ extension SVG.Element {
             Content._render(content, into: &buffer, context: &context)
         }
 
-        buffer.append(contentsOf: context.configuration.newline)
-        buffer.append(contentsOf: context.indentation)
-        buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
-        buffer.append(Byte(bitPattern: ASCII.Character.Graphic.slant))
-        buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
-        buffer.append(Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign))
+        let hasLines = context.layout.hasLines
+        if buffer.count == opened {
+            buffer.remove(at: buffer.index(buffer.startIndex, offsetBy: opened - 1))
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.slant))
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign))
+        } else {
+            if hasLines { context.startLine(in: &buffer) }
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.lessThanSign))
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.slant))
+            buffer.append(contentsOf: svg.tag.utf8.lazy.map(Byte.init(bitPattern:)))
+            buffer.append(Byte(bitPattern: ASCII.Character.Graphic.greaterThanSign))
+        }
+
+        context.layout = outer
+        context.layout.hasLines = outer.hasLines || hasLines
+        context.layout.followsBlock = !outer.isInline
     }
 }
 

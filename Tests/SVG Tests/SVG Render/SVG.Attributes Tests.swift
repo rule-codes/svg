@@ -89,7 +89,7 @@ private func render(_ view: some SVG.View) -> String {
             let string = render(styled)
             #expect(string.contains("fill=\"none\""))
             #expect(string.contains("<circle"))
-            #expect(string.contains("</circle>"))
+            #expect(string.contains(#"/>"#))
         }
     }
 }

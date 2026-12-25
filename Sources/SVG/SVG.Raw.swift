@@ -18,6 +18,8 @@ extension SVG.Raw {
         into buffer: inout Buffer,
         context: inout SVG.Context
     ) where Buffer.Element == Byte {
+        guard !svg.content.isEmpty else { return }
+        context.leaveBlock(in: &buffer)
         buffer.append(contentsOf: svg.content.utf8.lazy.map(Byte.init(bitPattern:)))
     }
 
