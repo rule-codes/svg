@@ -6,7 +6,7 @@ private func render(_ view: some SVG.View, _ configuration: SVG.Context.Configur
     String(decoding: [Byte](view, configuration: configuration), as: UTF8.self)
 }
 
-@Suite struct `Element Layout Tests` {
+@Suite struct `SVG.Element Layout Tests` {
     @Test
     func `an element without content closes itself`() {
         #expect(render(SVG.Element<Never>(tag: "path")) == "<path/>")
